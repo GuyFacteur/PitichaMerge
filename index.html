@@ -1,13 +1,12 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cat Paradise</title>
+<title>La Grande Ronronnerie — PitichaMerge</title>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fff6ea;--card:#fff;--ink:#3b2a20;--mut:#8a7565;--ac:#e8803a;--ln:#ecd9c4;--cell:#f7e8d3;--lk:#dccab4;--ok:#3f9d6b;
+:root{--bg:#241a15;--card:#33261f;--ink:#f5e6d6;--mut:#b49f8e;--ac:#e8803a;--ln:#4a382d;--cell:#42322a;--lk:#2c211b;--ok:#70bd91;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#241a15;--card:#33261f;--ink:#f5e6d6;--mut:#b49f8e;--ln:#4a382d;--cell:#42322a;--lk:#2c211b}}
-:root[data-theme="dark"]{--bg:#241a15;--card:#33261f;--ink:#f5e6d6;--mut:#b49f8e;--ln:#4a382d;--cell:#42322a;--lk:#2c211b}
+:root[data-theme="light"]{--bg:#fff6ea;--card:#fff;--ink:#3b2a20;--mut:#8a7565;--ln:#ecd9c4;--cell:#f7e8d3;--lk:#dccab4;--ok:#3f9d6b}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:'Nunito',system-ui,sans-serif;font-weight:600;padding-bottom:84px}
@@ -37,6 +36,11 @@ h2{margin:0 0 8px;font-size:18px;font-weight:800}h3{margin:0;font-size:15px;font
 .bar{height:8px;border-radius:9px;background:var(--ln);overflow:hidden;margin:4px 0}.bar i{display:block;height:100%;background:var(--ok)}
 .tag{font-size:11px;border-radius:9px;padding:1px 7px;color:#fff;background:var(--mut)}
 .ln{font-size:13px;margin:3px 0}
+.preview,.reserveBox{display:flex;align-items:center;gap:8px;padding:8px;border:1px solid var(--ln);border-radius:12px;background:var(--cell);margin-top:8px}
+.preview img,.reserveBox img{width:38px;height:38px;object-fit:contain}.preview .arrow{font-size:18px;color:var(--ac)}
+.roomBonus{font-size:12px;line-height:1.45;margin:6px 0;color:var(--mut)}.roomBonus b{color:var(--ink)}
+.no-motion *,.no-motion *::before,.no-motion *::after{animation:none!important;scroll-behavior:auto!important}
+button:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--ln);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px);z-index:9}
 nav button{flex:1;max-width:112px;background:none;border:0;padding:8px 2px;font:inherit;font-size:11px;color:var(--mut);cursor:pointer}nav button b{display:block;font-size:20px}nav .on{color:var(--ac)}
 #ts{position:fixed;top:calc(64px + env(safe-area-inset-top,0px));left:0;right:0;z-index:20;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
@@ -45,6 +49,7 @@ img.cs{object-fit:contain}.rs img{width:20px;height:20px;vertical-align:-5px}.sc
 .lk2{opacity:.5;filter:grayscale(1)}nav small{display:block}.ec{font-size:44px;text-align:center}.ec img{width:56px}
 textarea{width:100%;height:70px;border-radius:10px;border:1px solid var(--ln);background:var(--cell);color:var(--ink);font-size:11px}
 .row{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}details{margin-top:8px}
+@media(max-width:420px){header{gap:5px;padding:8px}.rs{gap:4px;font-size:12px}.rs span{padding:3px 6px}main{padding:8px}.card{padding:10px}.rm{gap:7px}.sc{min-width:72px;font-size:26px}.sc img.rim{width:72px}nav button{font-size:10px;padding:7px 1px}nav button b{font-size:18px}nav button b img{height:30px}.o{gap:5px}.or{font-size:11px}}
 </style></head><body>
 <div id="app"></div><div id="ts"></div>
 <script>
@@ -55,13 +60,18 @@ const CFG={room:[120,300,700],unlock:[60,40],gen:100,sell:5,fill:5};
 const ASSET_BASE='public';
 const ART_IDS={"food:0":"/assets/merge_items/food/food_kibble_level_01.png","food:1":"/assets/merge_items/food/food_bowl_level_02.png","food:2":"/assets/merge_items/food/food_bag_level_03.png","food:3":"/assets/merge_items/food/food_bag_premium_level_04.png","food:4":"/assets/merge_items/food/food_can_level_05.png","food:5":"/assets/merge_items/food/food_plate_level_06.png","food:6":"/assets/merge_items/food/food_salmon_level_07.png","toys:0":"/assets/merge_items/toys/toys_yarn_level_01.png","toys:1":"/assets/merge_items/toys/toys_yarn_balls_level_02.png","toys:2":"/assets/merge_items/toys/toys_mouse_level_03.png","toys:3":"/assets/merge_items/toys/toys_feathers_level_04.png","toys:4":"/assets/merge_items/toys/toys_wand_level_05.png","toys:5":"/assets/merge_items/toys/toys_tunnel_level_06.png","toys:6":"/assets/merge_items/toys/toys_tower_level_07.png","comfort:0":"/assets/merge_items/beds/beds_cloth_level_01.png","comfort:1":"/assets/merge_items/beds/beds_cushion_level_02.png","comfort:2":"/assets/merge_items/beds/beds_cushion_paw_level_03.png","comfort:3":"/assets/merge_items/beds/beds_basket_round_level_04.png","comfort:4":"/assets/merge_items/beds/beds_basket_ears_level_05.png","comfort:5":"/assets/merge_items/beds/beds_dome_level_06.png","comfort:6":"/assets/merge_items/beds/beds_post_level_07.png","groom:0":"/assets/merge_items/grooming/grooming_comb_level_01.png","groom:1":"/assets/merge_items/grooming/grooming_brush_level_02.png","groom:2":"/assets/merge_items/grooming/grooming_slicker_level_03.png","groom:3":"/assets/merge_items/grooming/grooming_glove_level_04.png","groom:4":"/assets/merge_items/grooming/grooming_clippers_level_05.png","groom:5":"/assets/merge_items/grooming/grooming_bottle_level_06.png","groom:6":"/assets/merge_items/grooming/grooming_basket_level_07.png","g:food":"/assets/generators/generator_food.png","g:toys":"/assets/generators/generator_toys.png","g:comfort":"/assets/generators/generator_storage.png","g:groom":"/assets/generators/generator_grooming.png","cat:0":"/assets/cats/cat_orange_01.png","cat:1":"/assets/cats/cat_siamese_01.png","cat:2":"/assets/cats/cat_black_01.png","cat:3":"/assets/cats/cat_persian_01.png","cat:4":"/assets/cats/cat_maine_coon_01.png","cat:5":"/assets/cats/cat_grey_tabby_01.png","room:0":"/assets/rooms/room_salon.png","room:1":"/assets/rooms/room_cuisine.png","room:2":"/assets/rooms/room_chambre.png","room:3":"/assets/rooms/room_salle_de_bain.png","room:4":"/assets/rooms/room_terrasse.png","room:5":"/assets/rooms/room_salle_de_jeux.png","r:coin":"/assets/resources/resource_coins.png","r:gem":"/assets/resources/resource_diamonds.png","r:bolt":"/assets/resources/resource_energy.png","n:home":"/assets/ui/nav_home.png","n:merge":"/assets/ui/nav_merge.png","n:house":"/assets/ui/nav_house.png","n:col":"/assets/ui/nav_album.png","n:quest":"/assets/ui/nav_quests.png","ev:noel0":"/assets/events/event_christmas_hat.png","ev:noel1":"/assets/events/event_christmas_gift.png","ev:noel2":"/assets/events/event_christmas_wreath.png","ev:hallo0":"/assets/events/event_halloween_pumpkin.png","ev:hallo1":"/assets/events/event_halloween_witch_hat.png","ev:hallo2":"/assets/events/event_halloween_ghost_cat.png","ev:chaton0":"/assets/events/event_spring_blossom.png","ev:chaton1":"/assets/events/event_easter_basket.png","ev:chaton2":"/assets/events/event_summer_sunflowers.png","ev:gourm0":"/assets/merge_items/food/sweets_cupcake_level_01.png","ev:gourm1":"/assets/merge_items/food/sweets_flan_level_02.png","ev:gourm2":"/assets/merge_items/food/sweets_cake_level_05.png","n:event":"/assets/ui/nav_events.png"};
 const ART={};for(const k in ART_IDS)ART[k]=ASSET_BASE+ART_IDS[k];
+const KITTEN_ART=['cat_lying_orange_01.png','cat_calico_01.png','cat_white_bow_01.png','cat_grey_odd_eyes_01.png','cat_tuxedo_01.png','cat_siamese_dark_01.png','cat_wizard_01.png'];
+KITTEN_ART.forEach((f,i)=>ART['kitten:'+i]=ASSET_BASE+'/assets/cats/'+f);
+['cat_calico_01.png','cat_white_bow_01.png','cat_grey_odd_eyes_01.png','cat_tuxedo_01.png','cat_sphynx_01.png'].forEach((f,i)=>ART['cat:'+(i+6)]=ASSET_BASE+'/assets/cats/'+f);
+ART['g:kitten']=ASSET_BASE+'/assets/generators/generator_storage.png';
 const FAM={
 food:{n:'Nourriture',L:[['Croquettes','🌰'],['Gamelle de croquettes','🥜'],['Sachet de croquettes','🛍️'],['Sachet premium','🐟'],['Boîte de pâtée','🥣'],['Assiette gourmande','🍤'],['Plat de saumon','🍣']]},
 toys:{n:'Jouets',L:[['Pelote de laine','🧶'],['Pelotes colorées','🧵'],['Souris en tissu','🐭'],['Plumes','🎐'],['Canne à pêche','🎣'],['Tunnel de jeu','🌀'],['Tour de jeu','🌳']]},
 comfort:{n:'Confort',L:[['Chiffon douillet','🧻'],['Coussin rose','🧣'],['Coussin patte','🟪'],['Panier rond','☁️'],['Panier oreilles de chat','🧺'],['Niche dôme','🏠'],['Petit arbre à chat','🛋️']]},
-groom:{n:'Toilettage',L:[['Peigne','🪶'],['Brosse','🧽'],['Brosse carde','🧹'],['Gant de toilettage','🪥'],['Coupe-griffes','🧴'],['Flacon de soin','🧰'],['Panier de toilettage','🛁']]}};
-const GEN={food:['Sac de croquettes','🎒'],toys:['Placard à jouets','🧸'],comfort:['Boîte de rangement','🗄️'],groom:['Trousse de toilettage','💼']};
-const GL={food:1,toys:1,comfort:2,groom:3};
+groom:{n:'Toilettage',L:[['Peigne','🪶'],['Brosse','🧽'],['Brosse carde','🧹'],['Gant de toilettage','🪥'],['Coupe-griffes','🧴'],['Flacon de soin','🧰'],['Panier de toilettage','🛁']]},
+kitten:{n:'Chatons',L:[['Chaton trouvé','🐈'],['Chaton curieux','🐾'],['Chaton joueur','😺'],['Jeune explorateur','🐈‍⬛'],['Compagnon fidèle','😸'],['Grand compagnon','🐱'],['Gardien du foyer','🏅']]}};
+const GEN={food:['Sac de croquettes','🎒'],toys:['Placard à jouets','🧸'],comfort:['Boîte de rangement','🗄️'],groom:['Trousse de toilettage','💼'],kitten:['Nid à chatons','🐈']};
+const GL={food:1,toys:1,comfort:2,groom:3,kitten:4};
 const RAR=[['Commun','#8a9a8a'],['Peu commun','#4a9ad0'],['Rare','#8a5ad0'],['Épique','#d05a9a'],['Légendaire','#e0a020']];
 const ROOMS=[{n:'Salon',e:['🏚️','🛋️','🛋️🪴','🛋️🪴🖼️🕯️']},{n:'Cuisine',e:['🏚️','🍳','🍳🧺','🍳🧺🍰✨']},{n:'Chambre',e:['🏚️','🛏️','🛏️🧸','🛏️🧸🌙✨']},{n:'Salle de bain',e:['🏚️','🚿','🚿🛁','🛁🪞🫧✨']},{n:'Jardin',e:['🏚️','🌱','🌱🌷','🌳🌷🦋⛲']},{n:'Salle de jeux',e:['🏚️','🧶','🧶🎪','🎪🎠🎈✨']}];
 const CATS=[
@@ -70,8 +80,14 @@ const CATS=[
 {n:'Ombre',r:'Chat noir',p:'Mystérieux',ra:2,c:'#34343f',a:'#4a4a58',e:'#e8c43a',fav:'comfort',d:'On ne le voit que quand il le décide.',s:['Deux yeux jaunes t’observent depuis l’armoire.','Ombre accepte d’être caressé… une fois.','Il garde un trésor secret sous le lit.','Ombre dort enfin à la lumière du jour.']},
 {n:'Pacha',r:'Persan',p:'Paresseux',ra:2,c:'#f1e6d6',a:'#ffffff',e:'#d98a3a',fav:'groom',d:'Un nuage de poils qui refuse de se lever.',s:['Il te regarde sans bouger. Pour l’instant.','Pacha daigne se faire brosser.','Il fut jadis le chat d’une comtesse.','Pacha t’a nommé son serviteur favori.']},
 {n:'Gaston',r:'Maine coon',p:'Majestueux',ra:3,c:'#8a6a4a',a:'#c9a77c',e:'#6aa84f',fav:'food',d:'Imposant, noble et toujours affamé.',s:['Il te toise depuis le muret.','Gaston s’assoit près de toi, avec dignité.','Il patrouillait le quartier comme un gardien.','Gaston te confie la garde du jardin.']},
-{n:'Pépite',r:'Chaton tigré',p:'Maladroit',ra:0,c:'#c9a46a',a:'#f0dcb4',e:'#2f6f9f',fav:'toys',d:'Tombe de partout, rebondit toujours.',s:['Il rate sa pelote et atterrit dans le seau.','Pépite réussit enfin un saut parfait.','Il rêve de devenir explorateur.','Pépite te suit partout, un peu de travers.']}];
+ {n:'Pépite',r:'Chaton tigré',p:'Maladroit',ra:0,c:'#c9a46a',a:'#f0dcb4',e:'#2f6f9f',fav:'toys',d:'Tombe de partout, rebondit toujours.',s:['Il rate sa pelote et atterrit dans le seau.','Pépite réussit enfin un saut parfait.','Il rêve de devenir explorateur.','Pépite te suit partout, un peu de travers.']},
+ {n:'Mochi',r:'Chat tricolore',p:'Curieux',ra:1,c:'#e5d7c7',a:'#c98962',e:'#7186a1',fav:'kitten',d:'Inspecte chaque carton avant de s’y installer.',s:['Mochi observe le nid depuis le seuil.','Il pousse une pelote juste pour voir.','Mochi a choisi sa place près de toi.','Il ronronne dès que tu rentres.']},
+ {n:'Plume',r:'Chat blanc',p:'Rêveuse',ra:1,c:'#eee5d9',a:'#d5b9ab',e:'#7393a3',fav:'kitten',d:'Se déplace si doucement qu’on la croit en rêve.',s:['Plume suit un rayon de soleil.','Elle s’endort au milieu d’une phrase.','Plume t’offre sa place près de la fenêtre.','Son ronron accompagne les soirées calmes.']},
+ {n:'Nox',r:'Chat gris aux yeux vairons',p:'Observateur',ra:2,c:'#55535b',a:'#938b9b',e:'#b6c66b',fav:'kitten',d:'Connaît les recoins secrets de la maison.',s:['Nox t’observe depuis l’ombre.','Il dépose un jouet à tes pieds.','Nox veille sur toute la maison.','Il a décidé que tu étais digne de confiance.']},
+ {n:'Biscotte',r:'Chat tuxedo',p:'Sociable',ra:2,c:'#36343a',a:'#f1e8dc',e:'#81a16b',fav:'kitten',d:'Salue chaque visiteur comme un vieil ami.',s:['Biscotte réclame une présentation officielle.','Il accompagne tes pas dans la maison.','Biscotte connaît déjà tous tes rituels.','Il accueille tout le monde avec un ronron.']},
+ {n:'Moka',r:'Chat sphynx',p:'Audacieux',ra:3,c:'#9a7663',a:'#d8b49b',e:'#6b8eb6',fav:'kitten',d:'N’a peur ni des nouveautés ni des cartons.',s:['Moka inspecte le moindre objet.','Il grimpe là où personne ne l’attend.','Moka choisit le meilleur poste d’observation.','Il est prêt à partir explorer avec toi.']}];
 const DQ=[['mg',10,'Réaliser 10 fusions',{co:60}],['od',3,'Compléter 3 commandes',{co:80,di:2}],['up',1,'Améliorer une pièce',{di:3}],['gf',2,'Offrir 2 cadeaux à tes chats',{en:15,co:40}]];
+const WQ=[['wm','Fusionner 25 objets','mg',25,{co:180,di:3}],['wo','Livrer 8 commandes','od',8,{co:240,di:4}],['wr','Rénover 3 fois','up',3,{co:150,di:5}]];
 const MQ=[['m1','Adopter 3 chats',()=>adopted().length,3,{co:150,di:3}],['m2','Atteindre le niveau 5',()=>S.lv,5,{co:200,di:5}],['m3','Créer un objet de niveau 6',()=>S.mx,6,{co:300,di:5}],['m4','Rénover une pièce au niveau 3',()=>Math.max(...S.rm),3,{co:250,di:4}]];
 
 // ===== ÉTAT & SAUVEGARDE =====
@@ -82,22 +98,40 @@ const gmax=c=>5+c.lv,gcd=c=>CD*Math.pow(.9,c.lv-1);
 function mkB(){const b=Array(N).fill(null).map((_,i)=>i>=25?'L':null);
 b[0]={t:'g',f:'food',lv:1,ch:6,cd:0};b[1]={t:'g',f:'toys',lv:1,ch:6,cd:0};
 [[2,'food',0],[3,'food',0],[4,'toys',0],[5,'toys',1],[7,'food',1],[8,'toys',0]].forEach(([i,f,l])=>b[i]={t:'i',f,l});return b}
-const def=()=>({v:1,lv:1,xp:0,co:150,di:5,en:EMAX,et:now(),b:mkB(),rm:[1,0,0,0,0,0],af:[0,0,0,0,0,0],od:[],mx:1,d:{day:'',mg:0,od:0,up:0,gf:0,cl:[]},qm:[],ev:{k:-1,tok:0,cl:[],o:null},col:[],g:{d:'',s:0},pu:now(),pc:{}});
+const def=()=>({v:2,lv:1,xp:0,co:150,di:5,en:EMAX,et:now(),b:mkB(),rm:[1,0,0,0,0,0],af:Array(CATS.length).fill(0),ad:CATS.map((_,i)=>i===0),od:[],mx:1,d:{day:'',mg:0,od:0,up:0,gf:0,cl:[]},w:{key:'',mg:0,od:0,up:0,cl:[]},qm:[],ev:{k:-1,tok:0,cl:[],o:null,od:''},col:[],albumClaim:false,familyClaim:false,pg:[],reserve:null,opt:{theme:'dark',motion:true,sound:false},g:{d:'',s:0},pu:now(),pc:{}});
 function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
-function load(){try{const r=localStorage.getItem(K);S=Object.assign(def(),r?JSON.parse(r):{})}catch(e){S=def()}
-if(!Array.isArray(S.b)||S.b.length!==N)S.b=mkB();
-daily();while(S.od.length<3)S.od.push(newOrder())}
+function stateFrom(raw){const d=def(),x=raw&&typeof raw==='object'&&!Array.isArray(raw)?raw:{},s={...d,...x};
+const board=Array.isArray(x.b)?x.b:d.b;s.b=Array.from({length:N},(_,i)=>i<board.length?board[i]:(i<25?null:'L'));
+const rooms=Array.isArray(x.rm)?x.rm:d.rm;s.rm=Array.from({length:ROOMS.length},(_,i)=>{const v=Number(rooms[i]);return Number.isFinite(v)?Math.max(0,Math.min(3,Math.floor(v))):0});
+const affinity=Array.isArray(x.af)?x.af:d.af;s.af=Array.from({length:CATS.length},(_,i)=>{const v=Number(affinity[i]||0);return Number.isFinite(v)?Math.max(0,v):0});
+s.ad=Array(CATS.length).fill(false);if(Array.isArray(x.ad))x.ad.forEach((v,i)=>{if(i<s.ad.length)s.ad[i]=!!v});else for(let i=0;i<6;i++)s.ad[i]=s.rm[i]>0;
+for(let i=0;i<6;i++)if(s.rm[i]>0)s.ad[i]=true;if(!s.ad.some(Boolean))s.ad[0]=true;
+s.d={...d.d,...(x.d&&typeof x.d==='object'?x.d:{})};s.d.cl=Array.isArray(s.d.cl)?s.d.cl:[];
+s.w={...d.w,...(x.w&&typeof x.w==='object'?x.w:{})};s.w.cl=Array.isArray(s.w.cl)?s.w.cl:[];
+s.ev={...d.ev,...(x.ev&&typeof x.ev==='object'?x.ev:{})};s.ev.cl=Array.isArray(s.ev.cl)?s.ev.cl:[];if(!s.ev.od&&s.ev.o)s.ev.od=tod();
+s.g={...d.g,...(x.g&&typeof x.g==='object'?x.g:{})};s.col=Array.isArray(x.col)?x.col:[];s.qm=Array.isArray(x.qm)?x.qm:[];s.od=Array.isArray(x.od)?x.od:[];
+s.pc=x.pc&&typeof x.pc==='object'?x.pc:{};s.pg=Array.isArray(x.pg)?x.pg:[];s.opt={...d.opt,...(x.opt&&typeof x.opt==='object'?x.opt:{})};s.opt.theme=s.opt.theme==='light'?'light':'dark';s.opt.motion=s.opt.motion!==false;s.opt.sound=!!s.opt.sound;
+s.reserve=x.reserve&&typeof x.reserve==='object'?x.reserve:null;s.albumClaim=!!x.albumClaim;s.familyClaim=!!x.familyClaim;s.v=2;
+return s}
+function ensureOrders(){if(!Array.isArray(S.od))S.od=[];while(S.od.length<3)S.od.push(newOrder())}
+function load(){let raw=null;try{const text=localStorage.getItem(K);raw=text?JSON.parse(text):null}catch(e){}S=stateFrom(raw);daily();weeklySync();ensureOrders();placePendingGenerators();if(S.lv>=GL.kitten&&!S.b.some(x=>x&&x.t==='g'&&x.f==='kitten')&&!(S.reserve&&S.reserve.t==='g'&&S.reserve.f==='kitten'))addGen('kitten')}
+function freshStart(){S=def();daily();weeklySync();ensureOrders()}
 function daily(){const t=new Date().toISOString().slice(0,10);if(S.d.day!==t)S.d={day:t,mg:0,od:0,up:0,gf:0,cl:[]}}
-function tick(){const n=now(),g=Math.floor((n-S.et)/RG);if(S.en>=EMAX){S.en=EMAX;S.et=n}else if(g>0){S.en=Math.min(EMAX,S.en+g);S.et+=g*RG;if(S.en>=EMAX)S.et=n}}
+function weekKey(){const d=new Date();d.setUTCHours(0,0,0,0);d.setUTCDate(d.getUTCDate()+4-(d.getUTCDay()||7));const y=d.getUTCFullYear(),start=Date.UTC(y,0,1),w=Math.ceil((((d-start)/D1)+1)/7);return y+'-W'+String(w).padStart(2,'0')}
+function weeklySync(){const k=weekKey();if(S.w.key!==k)S.w={key:k,mg:0,od:0,up:0,cl:[]}}
+function progress(k,n=1){daily();weeklySync();if(typeof S.d[k]==='number')S.d[k]+=n;if(typeof S.w[k]==='number')S.w[k]+=n}
+const energyMax=()=>EMAX+5*S.rm[1];
+function tick(){const n=now(),cap=energyMax(),g=Math.floor((n-S.et)/RG);if(S.en>=cap){S.en=cap;S.et=n}else if(g>0){S.en=Math.min(cap,S.en+g);S.et+=g*RG;if(S.en>=cap)S.et=n}}
 function toast(m){const d=document.createElement('div');d.className='t';d.textContent=m;$('#ts').appendChild(d);setTimeout(()=>d.remove(),2600)}
 
 // ===== ÉCONOMIE / PROGRESSION =====
-function gain(r){S.co+=r.co||0;S.di+=r.di||0;S.en=Math.min(EMAX,S.en+(r.en||0));if(r.xp)xp(r.xp)}
+function gain(r){S.co+=r.co||0;S.di+=r.di||0;S.en=Math.min(energyMax(),S.en+(r.en||0));if(r.xp)xp(r.xp)}
 function xp(n){S.xp+=n;while(S.xp>=need()){S.xp-=need();S.lv++;S.co+=50;S.di++;toast('Niveau '+S.lv+' ! +50 🪙 +1 💎');for(const f in GL)if(GL[f]===S.lv)addGen(f);for(const t in TL)if(TL[t]===S.lv&&TL[t]>1)toast('Nouvelle page débloquée : '+TN[t]+' !')}}
-function addGen(f){let i=S.b.indexOf(null);if(i<0)i=S.b.indexOf('L');if(i<0)return;S.b[i]={t:'g',f,lv:1,ch:6,cd:0};toast(GEN[f][0]+' débloqué !')}
-const adopted=()=>S.rm.map((l,i)=>l>0?i:-1).filter(i=>i>=0);
+function addGen(f){if(S.b.some(x=>x&&x.t==='g'&&x.f===f)||(S.reserve&&S.reserve.t==='g'&&S.reserve.f===f))return;let i=S.b.indexOf(null);if(i<0)i=S.b.indexOf('L');if(i<0){S.pg=S.pg||[];if(!S.pg.includes(f))S.pg.push(f);toast('Libère une case : '+GEN[f][0]+' attend sur le plateau');return}S.b[i]={t:'g',f,lv:1,ch:6,cd:0};toast(GEN[f][0]+' débloqué !')}
+function placePendingGenerators(){if(!Array.isArray(S.pg)||!S.pg.length)return;const queue=S.pg.slice();S.pg=[];queue.forEach(addGen)}
+const adopted=()=>S.ad.map((yes,i)=>yes?i:-1).filter(i=>i>=0);
 const tier=a=>TH.filter(t=>a>=t).length-1;
-function aff(c,n){const b=tier(S.af[c]);S.af[c]+=n;const a=tier(S.af[c]);if(a>b){S.di+=a*2;S.co+=a*50;toast('Palier d’affinité avec '+CATS[c].n+' ! Une histoire s’ouvre (+'+a*2+' 💎)')}}
+function aff(c,n){const b=tier(S.af[c]);S.af[c]+=n;const a=tier(S.af[c]);for(let t=b+1;t<=a;t++){S.di+=2;S.co+=50;toast(CATS[c].n+' atteint le palier '+t+' ! +50 🪙 +2 💎')}}
 
 // ===== MERGE / GÉNÉRATEURS =====
 const cnt=(f,l)=>S.b.filter(x=>x&&x.t==='i'&&x.f===f&&x.l===l).length;
@@ -109,54 +143,63 @@ const e=S.b.indexOf(null);if(e<0)return toast('Plateau plein !');
 S.b[e]={t:'i',f:g.f,l:Math.random()<.12+.04*g.lv?1:0};S.en--;g.ch--;if(g.ch<=0)g.cd=now()+gcd(g);fx=e}
 
 // ===== COMMANDES =====
-function newOrder(){const ad=adopted(),c=ad[rnd(ad.length)],fs=Object.keys(FAM).filter(f=>GL[f]<=S.lv),mx=Math.min(2+Math.floor(S.lv/2),6),n=[];let v=0;
-const k=S.lv>2&&Math.random()<.5?2:1;
-for(let j=0;j<k;j++){const f=j?fs.filter(x=>x!==n[0][0])[rnd(fs.length-1)]:CATS[c].fav,l=1+rnd(mx),q=l<3?1+rnd(2):1;n.push([f,l,q]);v+=q*(l+1)}
+function newOrder(){const ad=adopted(),c=ad.length?ad[rnd(ad.length)]:0,fs=Object.keys(FAM).filter(f=>GL[f]<=S.lv),mx=Math.min(2+Math.floor(S.lv/2),6),n=[];let v=0;
+const k=S.lv>2&&fs.length>1&&Math.random()<.5?2:1,preferred=fs.includes(CATS[c].fav)?CATS[c].fav:fs[0];
+for(let j=0;j<k;j++){const choices=j?fs.filter(x=>x!==n[0][0]):fs,f=j?choices[rnd(choices.length)]:preferred,l=1+rnd(mx),q=l<3?1+rnd(2):1;n.push([f,l,q]);v+=q*(l+1)}
 return{c,n,r:{co:v*8,xp:v*3,af:2+Math.ceil(v/2),en:rnd(3)?0:3}}}
 const can=o=>o.n.every(([f,l,q])=>cnt(f,l)>=q);
 const rw=r=>'🪙'+r.co+' ✨'+r.xp+(r.en?' ⚡'+r.en:'')+' 💖'+r.af;
+const KIT_UNLOCK=[6,7,8,9,10];
+function unlockCat(i){if(i>=0&&i<CATS.length&&!S.ad[i]){S.ad[i]=true;toast(CATS[i].n+' rejoint la Grande Ronronnerie !');return true}return false}
+function unlockKitten(level){const i=KIT_UNLOCK[level-1];if(i!=null)unlockCat(i)}
+function sound(kind){if(!S.opt.sound)return;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=new C(),o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=kind==='merge'?660:kind==='reward'?880:520;g.gain.setValueAtTime(.055,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.12);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.12);o.onended=()=>c.close()}catch(e){}}
 
 // ===== ACTIONS =====
 const A={
-c(i){i=+i;const t=S.b[i];
+ c(i){i=+i;const t=S.b[i];if(sel==null&&!t&&S.reserve){S.b[i]=S.reserve;S.reserve=null;toast('Réserve récupérée !');render();return}
 if(sel!=null&&sel!==i&&S.b[sel]&&S.b[sel]!=='L'&&t!=='L'){const s=S.b[sel];
  if(!t){S.b[i]=s;S.b[sel]=null;sel=null}
  else if(s.t==='i'&&t.t==='i'&&s.f===t.f&&s.l===t.l){
   if(t.l>=6){toast('Niveau maximum atteint');sel=null}
-  else{S.b[i]={t:'i',f:t.f,l:t.l+1};S.b[sel]=null;fx=i;sel=null;S.d.mg++;S.mx=Math.max(S.mx,t.l+2);xp(2+t.l);combo(t.l)}}
+   else{const level=t.l+1;S.b[i]={t:'i',f:t.f,l:level};S.b[sel]=null;fx=i;sel=null;progress('mg');S.mx=Math.max(S.mx,level+1);if(t.f==='kitten')unlockKitten(level);xp(2+t.l);combo(t.l);placePendingGenerators();sound('merge')}}
  else{S.b[i]=s;S.b[sel]=t;sel=null}
 }else if(t&&t!=='L'&&t.t==='g'){sel=i;prod(i)}
 else sel=(t===null||sel===i)?null:i;
 render()},
-sell(){const c=S.b[sel];S.co+=(c.l+1)*CFG.sell;S.b[sel]=null;sel=null;render()},
-unl(){const n=S.b.filter(x=>x!=='L').length-25,cost=CFG.unlock[0]+CFG.unlock[1]*n;if(S.co<cost)return toast('Pas assez de pièces');S.co-=cost;S.b[sel]=null;sel=null;toast('Case débloquée !');render()},
+ store(){if(sel==null||!S.b[sel]||S.b[sel]==='L')return toast('Choisis un objet ou un générateur');const item=S.b[sel],freed=!S.reserve;S.b[sel]=S.reserve;S.reserve=item;sel=null;if(freed)placePendingGenerators();toast(S.reserve?'Réserve échangée !':'Objet mis en réserve');render()},
+ take(){const i=S.b.indexOf(null);if(!S.reserve)return toast('La réserve est vide');if(i<0)return toast('Libère une case du plateau');S.b[i]=S.reserve;S.reserve=null;sel=null;toast('Réserve récupérée !');render()},
+ sell(){const c=S.b[sel];S.co+=(c.l+1)*CFG.sell;S.b[sel]=null;sel=null;placePendingGenerators();render()},
+ unl(){const n=S.b.filter(x=>x!=='L').length-25,cost=CFG.unlock[0]+CFG.unlock[1]*n;if(S.co<cost)return toast('Pas assez de pièces');S.co-=cost;S.b[sel]=null;sel=null;placePendingGenerators();toast('Case débloquée !');render()},
 upg(){const g=S.b[sel],cost=CFG.gen*g.lv;if(g.lv>=5)return toast('Niveau maximum');if(S.co<cost)return toast('Pas assez de pièces');S.co-=cost;g.lv++;g.ch=gmax(g);render()},
-fill(){if(S.di<CFG.fill)return toast('Pas assez de diamants');S.di-=CFG.fill;S.en=EMAX;S.et=now();render()},
+ fill(){if(S.di<CFG.fill)return toast('Pas assez de diamants');S.di-=CFG.fill;S.en=energyMax();S.et=now();render()},
 dlv(k){const o=S.od[k];if(!can(o))return toast('Commande incomplète');
-o.n.forEach(([f,l,q])=>{for(let j=0;j<q;j++){const x=S.b.findIndex(z=>z&&z.t==='i'&&z.f===f&&z.l===l);S.b[x]=null}});
-gain(o.r);aff(o.c,o.r.af);S.d.od++;evTok(1);S.od[k]=newOrder();toast('Commande livrée !');render()},
+ o.n.forEach(([f,l,q])=>{for(let j=0;j<q;j++){const x=S.b.findIndex(z=>z&&z.t==='i'&&z.f===f&&z.l===l);S.b[x]=null}});placePendingGenerators();
+ gain(o.r);aff(o.c,o.r.af);progress('od');evTok(1);S.od[k]=newOrder();toast('Commande livrée !');render()},
 gift(c){c=+c;const f=CATS[c].fav;let b=-1;S.b.forEach((x,i)=>{if(x&&x.t==='i'&&x.f===f&&(b<0||x.l<S.b[b].l))b=i});
 if(b<0)return toast('Aucun objet « '+FAM[f].n+' » sur le plateau');
-const l=S.b[b].l;S.b[b]=null;S.d.gf++;aff(c,5+l*3);gain({xp:3});toast(CATS[c].n+' adore ton cadeau !');render()},
+  const l=S.b[b].l;S.b[b]=null;placePendingGenerators();progress('gf');aff(c,5+l*3);gain({xp:3});toast(CATS[c].n+' adore ton cadeau !');sound('reward');render()},
 room(i){i=+i;const l=S.rm[i];if(l>=3)return;if(l===0&&S.lv<i+1)return toast('Niveau '+(i+1)+' requis');
-const cost=rc(i);if(S.co<cost)return toast('Pas assez de pièces');S.co-=cost;S.rm[i]++;S.d.up++;xp(20);
+ const cost=rc(i);if(S.co<cost)return toast('Pas assez de pièces');S.co-=cost;S.rm[i]++;if(i<6&&l===0)unlockCat(i);progress('up');xp(20);
 toast(l===0?CATS[i].n+' emménage !':ROOMS[i].n+' rénové !');render()},
-claim(id){id=String(id);let q,done;
-if(id[0]==='d'){q=DQ.find(x=>'d'+x[0]===id);done=S.d[q[0]]>=q[1]&&!S.d.cl.includes(id);if(done)S.d.cl.push(id)}
-else{q=MQ.find(x=>x[0]===id);done=q[2]()>=q[3]&&!S.qm.includes(id);if(done)S.qm.push(id)}
-if(done){gain(q[q.length-1]);toast('Récompense reçue !')}render()},
+ claim(id){id=String(id);let reward=null,done=false,known=false;
+ if(id[0]==='d'){const q=DQ.find(x=>'d'+x[0]===id);if(q){known=true;done=S.d[q[0]]>=q[1]&&!S.d.cl.includes(id);if(done){S.d.cl.push(id);reward=q[3]}}}
+ else if(id[0]==='w'){const q=WQ.find(x=>x[0]===id);if(q){known=true;done=S.w[q[2]]>=q[3]&&!S.w.cl.includes(id);if(done){S.w.cl.push(id);reward=q[4]}}}
+ else{const q=MQ.find(x=>x[0]===id);if(q){known=true;done=q[2]()>=q[3]&&!S.qm.includes(id);if(done){S.qm.push(id);reward=q[q.length-1]}}}
+ if(done){gain(reward);toast('Récompense reçue !');sound('reward')}else if(known)toast('Objectif pas encore terminé');render()},
 tab(t){if(S.lv<TL[t])return toast('Se débloque au niveau '+TL[t]);tab=t;sel=null;render();scrollTo(0,0)},
-daily(){if(S.g.d===tod())return toast('Cadeau déjà récupéré aujourd’hui');const s=S.g.d===yes()?S.g.s+1:1;gain(GR[(s-1)%7]);S.g={d:tod(),s};toast('Cadeau du jour ! Série de '+s+' jour'+(s>1?'s':''));render()},
-purr(){const c=pacc();if(c<1)return toast('Les chats n’ont pas encore ronronné');S.co+=c;S.pu=now();toast('+'+c+' 🪙 de ronrons !');render()},
-pet(i){i=+i;S.pc=S.pc||{};if(now()<(S.pc[i]||0))return toast(CATS[i].n+' a besoin de souffler…');S.pc[i]=now()+20000;aff(i,1);gain({xp:1});toast(CATS[i].n+' : « '+CATS[i].s[rnd(tier(S.af[i])+1)]+' »');render()},
-evo(){evSync();const o=S.ev.o;if(o.done)return;if(cnt(o.f,o.l)<o.q)return toast('Commande incomplète');for(let j=0;j<o.q;j++){const x=S.b.findIndex(z=>z&&z.t==='i'&&z.f===o.f&&z.l===o.l);S.b[x]=null}o.done=1;S.ev.tok+=6;S.di++;toast('Commande festive livrée !');render()},
+ daily(){if(S.g.d===tod())return toast('Cadeau déjà récupéré aujourd’hui');const s=S.g.d===yes()?S.g.s+1:1,r={...GR[(s-1)%7]};r.co=(r.co||0)+15*S.rm[3];gain(r);S.g={d:tod(),s};toast('Cadeau du jour ! Série de '+s+' jour'+(s>1?'s':''));sound('reward');render()},
+ purr(){const c=purrAccrued();if(c<1)return toast('Les chats n’ont pas encore ronronné');S.co+=c;S.pu=now();toast('+'+c+' 🪙 de ronrons !');render()},
+ pet(i){i=+i;S.pc=S.pc||{};if(now()<(S.pc[i]||0))return toast(CATS[i].n+' a besoin de souffler…');S.pc[i]=now()+Math.max(8000,20000-4000*S.rm[2]);aff(i,1+S.rm[2]);gain({xp:1});toast(CATS[i].n+' : « '+CATS[i].s[rnd(tier(S.af[i])+1)]+' »');sound('pet');render()},
+  evo(){evSync();const o=S.ev.o;if(o.done)return;if(cnt(o.f,o.l)<o.q)return toast('Commande incomplète');for(let j=0;j<o.q;j++){const x=S.b.findIndex(z=>z&&z.t==='i'&&z.f===o.f&&z.l===o.l);S.b[x]=null}placePendingGenerators();o.done=1;evTok(6);S.di++;toast('Commande festive livrée !');sound('reward');render()},
 evc(k){k=+k;evSync();const [n,r]=MS[k];if(S.ev.tok<n||S.ev.cl.includes(k))return;S.ev.cl.push(k);gain(r);if(r.col!=null){const id=curEv().id+':'+r.col;if(!S.col.includes(id))S.col.push(id)}toast('Récompense reçue !');render()},
-exp(){svt=JSON.stringify(S);try{navigator.clipboard.writeText(svt)}catch(e){}render()},
-imp(){try{const o=JSON.parse($('#sv').value);if(!Array.isArray(o.b))throw 0;S=Object.assign(def(),o);toast('Sauvegarde restaurée');svt='';render()}catch(e){toast('Sauvegarde invalide')}},
-rst(){if(!armed){armed=true;render();return}armed=false;S=def();load();toast('Nouvelle partie');render()},
-dbg(k){if(k==='co')S.co+=500;if(k==='di')S.di+=50;if(k==='en'){S.en=EMAX;S.et=now()}
-if(k==='it'){const f=Object.keys(FAM).filter(x=>GL[x]<=S.lv),i=S.b.indexOf(null);if(i<0)return toast('Plateau plein');S.b[i]={t:'i',f:f[rnd(f.length)],l:3}}
-if(k==='lv')xp(need()-S.xp);render()}};
+ exp(){svt=JSON.stringify(S,null,2);try{navigator.clipboard.writeText(svt);toast('Copie de sauvegarde prête')}catch(e){toast('Copie visible dans la zone de texte')}render()},
+  imp(){try{const o=JSON.parse($('#sv').value);if(!Array.isArray(o.b))throw 0;const next=stateFrom(o),previous=S;S=next;try{daily();weeklySync();ensureOrders();placePendingGenerators();if(S.lv>=GL.kitten&&!S.b.some(x=>x&&x.t==='g'&&x.f==='kitten')&&!(S.reserve&&S.reserve.t==='g'&&S.reserve.f==='kitten'))addGen('kitten')}catch(e){S=previous;throw e}toast('Sauvegarde restaurée');svt='';render()}catch(e){toast('Sauvegarde invalide')}},
+ rst(){if(!armed){armed=true;render();return}armed=false;freshStart();toast('Nouvelle partie créée');render()},
+ theme(){S.opt.theme=S.opt.theme==='dark'?'light':'dark';render()},
+ motion(){S.opt.motion=!S.opt.motion;render()},
+ sound(){S.opt.sound=!S.opt.sound;render()},
+ family(){if(S.familyClaim)return toast('Récompense de famille déjà reçue');if(!KIT_UNLOCK.every(i=>S.ad[i]))return toast('Découvre les cinq nouveaux chats');S.familyClaim=true;gain({co:300,di:6});toast('Famille des Chatons réunie ! +300 🪙 +6 💎');sound('reward');render()},
+ album(){if(S.albumClaim)return toast('Récompense de collection déjà reçue');if(adopted().length<CATS.length)return toast('Découvre d’abord tous les chats');S.albumClaim=true;gain({co:500,di:10});toast('Album complet ! +500 🪙 +10 💎');sound('reward');render()}};
 document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(t)A[t.dataset.a](t.dataset.i)});
 
 // ===== VUES =====
@@ -166,39 +209,42 @@ const cat=(k,i,g)=>ART['cat:'+i]?'<img class="cs'+(g?' g0':'')+'" src="'+ART['ca
 const catSVG=(k,i,g)=>`<svg viewBox="0 0 64 64" class="cs${g?' g0':''}"><path d="M9 30 13 5l16 11q3-1 6 0L51 5l4 25c3 20-9 29-23 29S6 50 9 30Z" fill="${k.c}"/><path d="M20 36q12 14 24 0q-4 12-12 12t-12-12Z" fill="${k.a}"/><circle cx="23" cy="30" r="3.4" fill="${k.e}"/><circle cx="41" cy="30" r="3.4" fill="${k.e}"/><path d="M30 37h4l-2 2.4Z" fill="#d46a7a"/></svg>`;
 const scene=i=>{const l=S.rm[i];return l&&ART['room:'+i]?'<img class="rim l'+l+'" src="'+ART['room:'+i]+'" alt="" onerror="this.replaceWith(document.createTextNode(\''+ROOMS[i].e[l]+'\'))">':ROOMS[i].e[l]};
 const rc=i=>Math.round(CFG.room[S.rm[i]]*(1+i*.5));
-function head(){const p=Math.round(S.xp/need()*100);return `<header><div class="hl"><b>Niv. ${S.lv}</b><div class="xb"><i style="width:${p}%"></i></div></div><div class="rs"><span>${art('r:coin','🪙')} ${S.co}</span><span>${art('r:gem','💎')} ${S.di}</span><span>${art('r:bolt','⚡')} <b id="en">${S.en}/${EMAX}</b> <small id="et"></small></span></div></header>`}
+function roomBenefit(i,l){if(!l)return 'Aucun bonus actif';if(i===0)return '+'+(l*8)+' % de ronrons · '+(8+l*2)+' h de réserve hors ligne';if(i===1)return 'Énergie maximale : '+(EMAX+l*5);if(i===2)return '+'+(1+l)+' affinité par caresse · repos de '+(20-4*l)+' s';if(i===3)return '+'+(l*15)+' 🪙 sur le cadeau quotidien';if(i===4)return '+'+Math.ceil(l/2)+' jeton(s) par action d’événement';return 'Combo prolongé à '+(6+l*2)+' s · +'+l+' 🪙 par niveau de combo'}
+function roomNext(i,l){return l>=3?'Bonus au maximum':roomBenefit(i,l+1)}
+function head(){const p=Math.round(S.xp/need()*100);return `<header><div class="hl"><b>Niv. ${S.lv}</b><div class="xb"><i style="width:${p}%"></i></div></div><div class="rs"><span>${art('r:coin','🪙')} ${S.co}</span><span>${art('r:gem','💎')} ${S.di}</span><span>${art('r:bolt','⚡')} <b id="en">${S.en}/${energyMax()}</b> <small id="et"></small></span></div></header>`}
 function cell(i){const c=S.b[i],s=(sel===i?' s':'')+(fx===i?' pop':''),a=`data-a="c" data-i="${i}"`;
 if(c==='L')return `<button class="c lk${s}" ${a}>🔒</button>`;
 if(!c)return `<button class="c${s}" ${a}></button>`;
 if(c.t==='g'){gfix(c);const st=c.ch>0?`<b class="bd2">${c.ch}/${gmax(c)}</b>`:`<b class="bd2" data-cd="${c.cd}">${fmt(c.cd-now())}</b>`;return `<button class="c g${s}" ${a}>${art('g:'+c.f,GEN[c.f][1])}${st}<i class="lv">${c.lv}</i></button>`}
 return `<button class="c${s}" ${a}>${art(c.f+':'+c.l,FAM[c.f].L[c.l][1])}<i class="lv">${c.l+1}</i></button>`}
-function info(){if(sel==null)return '<p class="mut" style="margin:0;font-size:13px">Touche un objet puis une case pour le déplacer, l’échanger ou le fusionner avec un objet identique. Touche un générateur pour produire (1 ⚡).</p>';
+function info(){if(sel==null)return '<p class="mut" style="margin:0;font-size:13px">Touche un objet puis une case pour le déplacer, l’échanger ou le fusionner. Un objet sélectionné affiche son aperçu de fusion. Touche un générateur pour produire (1 ⚡).</p>';
 const c=S.b[sel];
 if(c==='L'){const n=S.b.filter(x=>x!=='L').length-25;return `<button class="b" data-a="unl">Débloquer la case (${CFG.unlock[0]+CFG.unlock[1]*n} 🪙)</button>`}
 if(!c)return '';
-if(c.t==='g')return `<b>${GEN[c.f][0]}</b> niv. ${c.lv}/5 · ${gmax(c)} charges · recharge ${Math.round(gcd(c)/1000)} s <button class="b alt" data-a="upg">Améliorer (${CFG.gen*c.lv} 🪙)</button>`;
-return `<b>${FAM[c.f].L[c.l][0]}</b> (niv. ${c.l+1}/7) <button class="b alt" data-a="sell">Vendre +${(c.l+1)*CFG.sell} 🪙</button>`}
+if(c.t==='g')return `<b>${GEN[c.f][0]}</b> niv. ${c.lv}/5 · ${gmax(c)} charges · recharge ${Math.round(gcd(c)/1000)} s <button class="b alt" data-a="upg">Améliorer (${CFG.gen*c.lv} 🪙)</button><button class="b alt" data-a="store">${S.reserve?'Échanger avec la réserve':'Mettre en réserve'}</button>`;
+const family=FAM[c.f],next=c.l<family.L.length-1,match=cnt(c.f,c.l)>1;return `<b>${family.L[c.l][0]}</b> · ${family.n} (niv. ${c.l+1}/${family.L.length})${next?`<div class="preview"><span>${art(c.f+':'+c.l,family.L[c.l][1])}</span><span class="arrow">→</span><span>${art(c.f+':'+(c.l+1),family.L[c.l+1][1])}</span><small>${match?'Fusion possible':'Il en faut un deuxième identique'} · ${family.L[c.l+1][0]}</small></div>`:'<div class="roomBonus">Palier maximum atteint.</div>'}<div class="row"><button class="b alt" data-a="sell">Vendre +${(c.l+1)*CFG.sell} 🪙</button><button class="b alt" data-a="store">${S.reserve?'Échanger avec la réserve':'Mettre en réserve'}</button></div>${c.f==='kitten'&&c.l<5?`<small>Palier suivant : ${CATS[c.l+6].n rejoint la collection.</small>`:''}`}
 const V={
 home(){const n=adopted().length,tot=S.rm.reduce((a,b)=>a+b,0);
-return homeTop()+`<div class="card"><h2>🏡 Cat Paradise</h2><p style="margin:0 0 6px">La maison est rénovée à ${Math.round(tot/18*100)} %, avec ${n} chat${n>1?'s':''} sur ${CATS.length}.</p><div class="bar"><i style="width:${tot/18*100}%"></i></div></div>
-<div class="card"><h2>Les pièces</h2>${ROOMS.map((r,i)=>`<div class="rm"><div class="sc">${scene(i)}</div><div><h3>${r.n}</h3><small>${S.rm[i]>0?'Avec '+CATS[i].n:'À débloquer'}</small></div></div>`).join('')}</div>
-<div class="card"><h2>Bonheur des chats</h2>${n?adopted().map(i=>{const a=S.af[i],t=tier(a),lo=TH[t],hi=TH[t+1];return `<div class="rm">${cat(CATS[i],i)}<div style="flex:1"><h3>${CATS[i].n}</h3><div class="bar"><i style="width:${hi?(a-lo)/(hi-lo)*100:100}%"></i></div><small>Affinité palier ${t}/3</small></div><button class="b alt" data-a="pet" data-i="${i}">Caresser</button></div>`}).join(''):''}</div>
-<div class="card"><h2>Sauvegarde</h2><small>Sauvegarde automatique dans ce navigateur. Exporte pour garder une copie.</small><textarea id="sv">${svt.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</textarea>
-<div class="row"><button class="b" data-a="exp">Exporter</button><button class="b alt" data-a="imp">Importer</button><button class="b alt" data-a="rst">${armed?'Confirmer la remise à zéro ?':'Nouvelle partie'}</button></div>
-<details><summary>Outils de debug</summary><div class="row"><button class="b alt" data-a="dbg" data-i="co">+500 🪙</button><button class="b alt" data-a="dbg" data-i="di">+50 💎</button><button class="b alt" data-a="dbg" data-i="en">⚡ max</button><button class="b alt" data-a="dbg" data-i="it">+objet niv. 4</button><button class="b alt" data-a="dbg" data-i="lv">+1 niveau</button></div></details></div>`},
-merge(){return `<div class="card"><h2>Commandes</h2>${S.od.map((o,k)=>`<div class="o"><div class="oc">${cat(CATS[o.c],o.c)}${CATS[o.c].n}</div><div class="on">${o.n.map(([f,l,q])=>`<span class="ni">${art(f+':'+l,FAM[f].L[l][1])}<small>${cnt(f,l)}/${q}</small></span>`).join('')}</div><div class="or">${rw(o.r)}<button class="b ${can(o)?'':'off'}" data-a="dlv" data-i="${k}">Livrer</button></div></div>`).join('')}</div>
-<div class="bd">${S.b.map((_,i)=>cell(i)).join('')}</div>
-<div class="card">${info()}</div>
-<div class="row" style="margin:0 0 12px"><button class="b alt" data-a="fill">Recharger l’énergie (${CFG.fill} 💎)</button></div>`},
-house(){return ROOMS.map((r,i)=>{const l=S.rm[i],lock=l===0&&S.lv<i+1;return `<div class="card"><div class="rm"><div class="sc">${scene(i)}</div><div style="flex:1"><h3>${r.n}</h3><small>Niveau ${l}/3${l>0?' · '+CATS[i].n+' y vit':''}</small>
-${l>=3?'<div style="margin-top:6px">✨ Pièce entièrement rénovée</div>':`<div style="margin-top:6px"><button class="b ${lock||S.co<rc(i)?'off':''}" data-a="room" data-i="${i}">${l?'Améliorer':'Rénover'} (${rc(i)} 🪙)</button>${lock?'<small> Niveau '+(i+1)+' requis</small>':''}</div>`}</div></div></div>`}).join('')},
-col(){return `<div class="card"><h2>📖 Album : ${adopted().length}/${CATS.length}</h2><small>L’album est prévu pour accueillir 100 chats.</small></div>`+CATS.map((c,i)=>{
-if(S.rm[i]<1)return `<div class="card"><div class="rm">${cat(c,i,1)}<div><h3>???</h3><small>Rénove la pièce « ${ROOMS[i].n} » pour le rencontrer.</small></div></div></div>`;
-const a=S.af[i],t=tier(a),hi=TH[t+1];
-return `<div class="card"><div class="rm">${cat(c,i)}<div style="flex:1"><h3>${c.n} <span class="tag" style="background:${RAR[c.ra][1]}">${RAR[c.ra][0]}</span></h3><small>${c.r} · ${c.p}</small><div class="ln">${c.d}</div><div class="bar"><i style="width:${hi?(a-TH[t])/(hi-TH[t])*100:100}%"></i></div><small>Affinité ${a}${hi?' / '+hi:''} · palier ${t}/3 · aime : ${FAM[c.fav].n}</small></div></div>
-${c.s.slice(0,t+1).map(s=>`<div class="ln">« ${s} »</div>`).join('')}<div class="row"><button class="b" data-a="gift" data-i="${i}">Offrir un cadeau</button></div></div>`}).join('')},
+return homeTop()+`<div class="card"><h2>🏡 La Grande Ronronnerie</h2><p style="margin:0 0 6px">La maison est rénovée à ${Math.round(tot/18*100)} %, avec ${n} chat${n>1?'s':''} sur ${CATS.length}.</p><div class="bar"><i style="width:${tot/18*100}%"></i></div></div>
+<div class="card"><h2>Les pièces</h2>${ROOMS.map((r,i)=>`<div class="rm"><div class="sc">${scene(i)}</div><div style="flex:1"><h3>${r.n}</h3><small>${S.rm[i]>0?'Avec '+CATS[i].n:'Niveau '+(i+1)+' requis'}</small><div class="roomBonus">${roomBenefit(i,S.rm[i])}</div></div></div>`).join('')}</div>
+<div class="card"><h2>Bonheur des chats</h2>${n?adopted().map(i=>{const a=S.af[i],t=tier(a),lo=TH[t],hi=TH[t+1],cool=(S.pc[i]||0)-now();return `<div class="rm" style="margin:8px 0">${cat(CATS[i],i)}<div style="flex:1"><h3>${CATS[i].n}</h3><div class="bar"><i style="width:${hi?(a-lo)/(hi-lo)*100:100}%"></i></div><small>Affinité palier ${t}/3 · ${a}${hi?' / '+hi:''} · +3 🪙/h par palier · ${t<3?'prochain palier : +50 🪙 +2 💎':'paliers au maximum'}</small></div><button class="b alt" data-a="pet" data-i="${i}" data-petcd="${S.pc[i]||0}" ${cool>0?'disabled':''}>${cool>0?fmt(cool):'Caresser'}</button></div>`}).join(''):''}</div>
+<div class="card"><h2>Options</h2><div class="row"><button class="b alt" data-a="theme">Thème : ${S.opt.theme==='dark'?'brun sombre':'clair'}</button><button class="b alt" data-a="motion">Animations : ${S.opt.motion?'activées':'réduites'}</button><button class="b alt" data-a="sound">Sons : ${S.opt.sound?'activés':'coupés'}</button></div><small>Les sons sont générés par le navigateur et commencent après une action.</small></div>
+<div class="card"><h2>Sauvegarde</h2><small>Sauvegarde automatique dans ce navigateur. Exporte pour garder une copie ou la transférer.</small><textarea id="sv">${svt.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</textarea>
+<div class="row"><button class="b" data-a="exp">Exporter</button><button class="b alt" data-a="imp">Importer</button><button class="b alt" data-a="rst">${armed?'Confirmer la nouvelle partie ?':'Nouvelle partie'}</button></div></div>`},
+ merge(){const reserve=S.reserve,empty=S.b.indexOf(null),reserveArt=reserve?(reserve.t==='g'?art('g:'+reserve.f,GEN[reserve.f][1]):art(reserve.f+':'+reserve.l,FAM[reserve.f].L[reserve.l][1])):'—';return `<div class="card"><h2>Commandes</h2>${S.od.map((o,k)=>`<div class="o"><div class="oc">${cat(CATS[o.c],o.c)}${CATS[o.c].n}</div><div class="on">${o.n.map(([f,l,q])=>`<span class="ni">${art(f+':'+l,FAM[f].L[l][1])}<small>${cnt(f,l)}/${q}</small></span>`).join('')}</div><div class="or">${rw(o.r)}<button class="b ${can(o)?'':'off'}" data-a="dlv" data-i="${k}">Livrer</button></div></div>`).join('')}</div>
+ <div class="bd">${S.b.map((_,i)=>cell(i)).join('')}</div>
+ <div class="card">${info()}</div>
+ <div class="card"><h2>Réserve · 1 emplacement</h2><div class="reserveBox"><span>${reserveArt}</span><div style="flex:1"><b>${reserve?(reserve.t==='g'?GEN[reserve.f][0]:FAM[reserve.f].L[reserve.l][0]):'Vide'}</b><small style="display:block">${reserve?'Touchez une case vide pour récupérer.':'Sélectionne un élément puis « Mettre en réserve ».'}</small></div>${reserve?`<button class="b alt ${empty<0?'off':''}" data-a="take">Récupérer</button>`:''}</div></div>
+ <div class="row" style="margin:0 0 12px"><button class="b alt" data-a="fill">Recharger l’énergie (${CFG.fill} 💎)</button><small>Régénération : 1 ⚡ toutes les 30 s · maximum ${energyMax()}.</small></div>`},
+ house(){return ROOMS.map((r,i)=>{const l=S.rm[i],lock=l===0&&S.lv<i+1,cost=l<3?rc(i):0;return `<div class="card"><div class="rm"><div class="sc">${scene(i)}</div><div style="flex:1"><h3>${r.n}</h3><small>Niveau ${l}/3${i<6&&S.ad[i]?' · '+CATS[i].n+' y vit':''}</small><div class="roomBonus"><b>Bonus actif :</b> ${roomBenefit(i,l)}<br><b>Prochain palier :</b> ${l===0?'Débloqué au niveau '+(i+1)+' · '+roomBenefit(i,1):roomNext(i,l)}</div>
+ ${l>=3?'<div style="margin-top:6px">✨ Pièce entièrement rénovée</div>':`<div style="margin-top:6px"><button class="b ${lock||S.co<cost?'off':''}" data-a="room" data-i="${i}">${l?'Améliorer':'Débloquer et rénover'} (${cost} 🪙)</button>${lock?'<small> Niveau '+(i+1)+' requis</small>':''}</div>`}</div></div></div>`}).join('')},
+ col(){const count=adopted().length,complete=count===CATS.length,kitCount=KIT_UNLOCK.filter(i=>S.ad[i]).length,kitComplete=kitCount===KIT_UNLOCK.length;return `<div class="card"><h2>📖 Album des chats · ${count}/${CATS.length}</h2><small>Chaque palier d’affection rapporte +50 🪙 et +2 💎, puis +3 🪙/h tant que le chat est heureux.</small></div><div class="card"><h3>Famille des Chatons · ${kitCount}/5</h3><small>Réunis Mochi, Plume, Nox, Biscotte et Moka pour recevoir une récompense de famille.</small><div class="row"><button class="b ${kitComplete&&!S.familyClaim?'':'off'}" data-a="family">${S.familyClaim?'Récompense de famille reçue ✓':kitComplete?'Réunir la famille · +300 🪙 +6 💎':'Découvre les cinq chats par fusion'}</button></div></div><div class="card"><h3>Collection complète · ${count}/${CATS.length}</h3><small>Termine aussi l’album des chats déjà présents pour obtenir la récompense finale.</small><div class="row"><button class="b ${complete&&!S.albumClaim?'':'off'}" data-a="album">${S.albumClaim?'Récompense finale reçue ✓':complete?'Terminer l’album · +500 🪙 +10 💎':'Découvre tous les chats'}</button></div></div>`+CATS.map((c,i)=>{
+ if(!S.ad[i]){const hint=i<6?'Rénove la pièce « '+ROOMS[i].n+' » (niveau joueur '+(i+1)+').':'Fusionne deux objets Chatons jusqu’au palier '+(i-5)+' pour rencontrer '+c.n+'.';return `<div class="card"><div class="rm">${cat(c,i,1)}<div><h3>???</h3><small>${hint}</small></div></div></div>`}
+ const a=S.af[i],t=tier(a),hi=TH[t+1];
+ return `<div class="card"><div class="rm">${cat(c,i)}<div style="flex:1"><h3>${c.n} <span class="tag" style="background:${RAR[c.ra][1]}">${RAR[c.ra][0]}</span></h3><small>${c.r} · ${c.p}</small><div class="ln">${c.d}</div><div class="bar"><i style="width:${hi?(a-TH[t])/(hi-TH[t])*100:100}%"></i></div><small>Affinité ${a}${hi?' / '+hi:''} · palier ${t}/3 · aime : ${FAM[c.fav].n} · bonus actuel : +${3*t} 🪙/h</small></div></div>
+ ${c.s.slice(0,t+1).map(s=>`<div class="ln">« ${s} »</div>`).join('')}<div class="row"><button class="b" data-a="gift" data-i="${i}">Offrir un cadeau</button></div></div>`}).join('')},
 event(){return evView()},
-quest(){const d=S.d;return `<div class="card"><h2>Quêtes du jour</h2>${DQ.map(q=>{const id='d'+q[0],ok=d[q[0]]>=q[1],cl=d.cl.includes(id);return qrow(q[2],Math.min(d[q[0]],q[1]),q[1],q[3],id,ok,cl)}).join('')}</div><div class="card"><h2>Quêtes principales</h2>${MQ.map(q=>{const v=q[2](),cl=S.qm.includes(q[0]);return qrow(q[1],Math.min(v,q[3]),q[3],q[4],q[0],v>=q[3],cl)}).join('')}</div>`}};
+ quest(){const d=S.d;return `<div class="card"><h2>Quêtes du jour</h2>${DQ.map(q=>{const id='d'+q[0],ok=d[q[0]]>=q[1],cl=d.cl.includes(id);return qrow(q[2],Math.min(d[q[0]],q[1]),q[1],q[3],id,ok,cl)}).join('')}</div><div class="card"><h2>Quêtes de la semaine · ${S.w.key}</h2><small>Les actions sont comptées dans ta partie. Les récompenses hebdomadaires ne se réclament qu’une fois.</small>${WQ.map(q=>{const ok=S.w[q[2]]>=q[3],cl=S.w.cl.includes(q[0]);return qrow(q[1],Math.min(S.w[q[2]],q[3]),q[3],q[4],q[0],ok,cl)}).join('')}</div><div class="card"><h2>Quêtes principales</h2>${MQ.map(q=>{const v=q[2](),cl=S.qm.includes(q[0]);return qrow(q[1],Math.min(v,q[3]),q[3],q[4],q[0],v>=q[3],cl)}).join('')}</div>`}};
 function qrow(t,v,n,r,id,ok,cl){return `<div class="o"><div style="flex:1"><h3>${t}</h3><div class="bar"><i style="width:${v/n*100}%"></i></div><small>${v}/${n} · ${rw2(r)}</small></div>${cl?'<span>✅</span>':`<button class="b ${ok?'':'off'}" data-a="claim" data-i="${id}">Réclamer</button>`}</div>`}
 const rw2=r=>[r.co&&'🪙'+r.co,r.di&&'💎'+r.di,r.en&&'⚡'+r.en].filter(Boolean).join(' ');
 
@@ -215,27 +261,30 @@ const GR=[{co:50},{en:15},{co:100},{di:2},{co:150},{en:30},{di:5,co:200}];
 const evK=()=>Math.floor(Date.now()/D1/EVP),curEv=()=>EV[evK()%EV.length],unlFam=()=>Object.keys(FAM).filter(x=>GL[x]<=S.lv);
 const tod=()=>new Date().toISOString().slice(0,10),yes=()=>new Date(Date.now()-D1).toISOString().slice(0,10);
 const fmtL=ms=>{const m=Math.max(0,Math.floor(ms/6e4));return Math.floor(m/1440)+' j '+Math.floor(m%1440/60)+' h '+m%60+' min'};
-const prate=()=>adopted().reduce((a,i)=>a+4+3*tier(S.af[i]),0),pacc=()=>Math.floor(Math.min(now()-S.pu,288e5)/36e5*prate());
-function evSync(){const k=evK();if(S.ev.k!==k){const f=unlFam();S.ev={k,tok:0,cl:[],o:{f:f[rnd(f.length)],l:3,q:2,done:0}}}}
-const evTok=n=>{if(S.lv>=TL.event){evSync();S.ev.tok+=n}};
+function makeEventOrder(){const f=unlFam();return{f:f[rnd(f.length)],l:3,q:2,done:0}}
+function evSync(){const k=evK(),day=tod();if(S.ev.k!==k)S.ev={k,tok:0,cl:[],o:makeEventOrder(),od:day};else if(!S.ev.o||S.ev.od!==day){S.ev.o=makeEventOrder();S.ev.od=day}}
+function evTok(n){if(S.lv>=TL.event){evSync();S.ev.tok+=n+(n>0?Math.ceil(S.rm[4]/2):0)}}
 let cb=0,cbT=0;
-function combo(l){const n=now();cb=n-cbT<6000?cb+1:1;cbT=n;if(l>=2)evTok(1);
-if(cb>=3){S.co+=cb*3;toast('Combo ×'+cb+' ! +'+cb*3+' 🪙')}
+function combo(l){const n=now();cb=n-cbT<6000+S.rm[5]*2000?cb+1:1;cbT=n;if(l>=2)evTok(1);
+if(cb>=3){const coins=cb*(3+S.rm[5]);S.co+=coins;toast('Combo ×'+cb+' ! +'+coins+' 🪙')}
 if(cb>=5){const e=S.b.indexOf(null),f=unlFam();if(e>=0){S.b[e]={t:'i',f:f[rnd(f.length)],l:1};fx=e;toast('Objet bonus offert !')}}}
+const purrRate=()=>Math.round(adopted().reduce((a,i)=>a+4+3*tier(S.af[i]),0)*(1+.08*S.rm[0]));
+const offlineHours=()=>8+2*S.rm[0];
+const purrAccrued=()=>Math.floor(Math.min(now()-S.pu,offlineHours()*36e5)/36e5*purrRate());
 function homeTop(){const g=S.g.d===tod();
 return `<div class="card"><h2>🎁 Cadeau du jour</h2><small>Série en cours : ${g||S.g.d===yes()?S.g.s:0} jour(s). Le 7ᵉ jour est le plus gros !</small><div class="row"><button class="b ${g?'off':''}" data-a="daily">${g?'Récupéré ✓':'Ouvrir le cadeau'}</button></div></div>
-<div class="card"><h2>😸 Ronrons</h2><small>Tes chats rapportent ${prate()} 🪙 par heure, même quand tu n’es pas là (8 h max).</small><div class="row"><button class="b ${pacc()<1?'off':''}" data-a="purr">Collecter ${pacc()} 🪙</button></div></div>`+(S.lv>=TL.event?`<div class="card"><h2>${curEv().e} ${curEv().n}</h2><small>Fin dans ${fmtL((evK()+1)*EVP*D1-now())}</small><div class="row"><button class="b" data-a="tab" data-i="event">Voir l’événement</button></div></div>`:'')}
+<div class="card"><h2>😸 Ronrons hors ligne</h2><small>Tes chats rapportent ${purrRate()} 🪙 par heure, même quand tu n’es pas là (${offlineHours()} h max).</small><div class="row"><button class="b ${purrAccrued()<1?'off':''}" data-a="purr">Collecter ${purrAccrued()} 🪙</button></div></div>`+(S.lv>=TL.event?`<div class="card"><h2>${curEv().e} ${curEv().n}</h2><small>Fin dans ${fmtL((evK()+1)*EVP*D1-now())}</small><div class="row"><button class="b" data-a="tab" data-i="event">Voir l’événement</button></div></div>`:'')}
 function evView(){evSync();const e=curEv(),E=S.ev,o=E.o,end=(evK()+1)*EVP*D1,ok=!o.done&&cnt(o.f,o.l)>=o.q;
 return `<div class="card"><h2>${e.e} ${e.n}</h2><small>Fin dans ${fmtL(end-now())}. Jetons : <b>${E.tok}</b> 🎟️ (gagnés en livrant des commandes et en créant des objets de niveau 4 ou plus)</small></div>
-<div class="card"><h2>Commande festive</h2><div class="o"><div class="on"><span class="ni">${art(o.f+':'+o.l,FAM[o.f].L[o.l][1])}<small>${cnt(o.f,o.l)}/${o.q}</small></span></div><div class="or">🎟️6 💎1<button class="b ${ok?'':'off'}" data-a="evo">${o.done?'Livrée ✓':'Livrer'}</button></div></div></div>
+<div class="card"><h2>Commande festive du jour</h2><small>Le jardin ajoute ${S.rm[4]?Math.ceil(S.rm[4]/2):0} jeton(s) à chaque gain d’événement.</small><div class="o"><div class="on"><span class="ni">${art(o.f+':'+o.l,FAM[o.f].L[o.l][1])}<small>${cnt(o.f,o.l)}/${o.q}</small></span></div><div class="or">🎟️6 💎1<button class="b ${ok?'':'off'}" data-a="evo">${o.done?'Terminée ✓ · nouvelle demain':'Livrer'}</button></div></div></div>
 <div class="card"><h2>Paliers de récompenses</h2>${MS.map(([n,r],k)=>{const ok=E.tok>=n,dn=E.cl.includes(k);return `<div class="o"><div style="flex:1"><h3>${n} jetons</h3><small>${rw2(r)}${r.col!=null?' '+e.c[r.col][0]:''}</small></div>${dn?'<span>✅</span>':`<button class="b ${ok?'':'off'}" data-a="evc" data-i="${k}">Réclamer</button>`}</div>`}).join('')}</div>
 <div class="card"><h2>Objets de collection</h2><div class="row">${e.c.map((c,i)=>`<div class="ni ec" style="${S.col.includes(e.id+':'+i)?'':'filter:grayscale(1) opacity(.45)'}">${art(c[2],c[1])}<small>${c[0]}</small></div>`).join('')}</div></div>`}
 const NAV=[['home','🏡','Accueil'],['merge','🧩','Merge'],['house','🔨','Maison'],['quest','🎯','Quêtes'],['col','📖','Collection'],['event','🎪','Événements']];
-function render(){daily();tick();if(S.lv<TL[tab])tab='home';$('#app').innerHTML=head()+'<main>'+V[tab]()+'</main>';
+function render(){daily();weeklySync();tick();if(S.lv<TL[tab])tab='home';document.documentElement.dataset.theme=S.opt.theme;document.body.classList.toggle('no-motion',!S.opt.motion);$('#app').innerHTML=head()+'<main>'+V[tab]()+'</main>';
 let n=$('nav');if(!n){n=document.createElement('nav');document.body.appendChild(n)}
 n.innerHTML=NAV.map(x=>{const lk=S.lv<TL[x[0]];return `<button class="${tab===x[0]?'on':''}${lk?' lk2':''}" data-a="tab" data-i="${x[0]}"><b>${art('n:'+x[0],x[1])}</b>${lk?'🔒 niv. '+TL[x[0]]:(ART['n:'+x[0]]?'':x[2])}</button>`}).join('');
 fx=-1;save();upd()}
-function upd(){tick();const e=$('#en');if(e)e.textContent=S.en+'/'+EMAX;const t=$('#et');if(t)t.textContent=S.en<EMAX?'+1 dans '+fmt(RG-(now()-S.et)):'plein';
-let re=false;document.querySelectorAll('[data-cd]').forEach(x=>{const r=x.dataset.cd-now();if(r<=0)re=true;else x.textContent=fmt(r)});if(re)render()}
+function upd(){tick();const e=$('#en');if(e)e.textContent=S.en+'/'+energyMax();const t=$('#et');if(t)t.textContent=S.en<energyMax()?'+1 dans '+fmt(RG-(now()-S.et)):'plein';
+let re=false;document.querySelectorAll('[data-cd]').forEach(x=>{const r=x.dataset.cd-now();if(r<=0)re=true;else x.textContent=fmt(r)});document.querySelectorAll('[data-petcd]').forEach(x=>{const r=Number(x.dataset.petcd)-now();x.disabled=r>0;x.textContent=r>0?fmt(r):'Caresser'});if(re)render()}
 load();render();(window.requestIdleCallback||setTimeout)(()=>Object.values(ART).forEach(u=>{const i=new Image();i.src=u}));setInterval(upd,1000);
 </script></body></html>

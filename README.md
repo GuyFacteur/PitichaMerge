@@ -1,22 +1,30 @@
-# PitichaMerge
+# PitichaMerge — La Grande Ronronnerie
 
-**Cat Paradise** est un jeu de fusion jouable dans un navigateur. Cette première version est un site statique : aucun serveur ni installation de dépendances n’est nécessaire.
+**Cat Paradise** est un jeu de fusion et de rénovation jouable dans un navigateur. Cette version reste un site statique : aucune installation ni dépendance de build n’est nécessaire.
 
 ## Jouer
 
-Une fois GitHub Pages activé, le jeu sera disponible à l’adresse :
-
 <https://guyfacteur.github.io/PitichaMerge/>
 
-Pour le lancer localement, ouvrir `index.html` dans un navigateur.
+Pour lancer le jeu localement, ouvrir `index.html` dans un navigateur.
 
-## Progression
+## Cette mise à jour
 
-La partie est enregistrée dans le stockage local du navigateur. Les sauvegardes ne sont pas synchronisées entre appareils ou navigateurs.
+- Une chaîne de fusion **Chatons** en sept paliers débloque Mochi, Plume, Nox, Biscotte et Moka. Les six chats déjà présents et leurs sauvegardes sont conservés.
+- L’album suit les onze chats, récompense la famille des cinq nouveaux compagnons, puis offre une récompense supplémentaire pour la collection complète.
+- Les six pièces annoncent leurs conditions et appliquent leurs bonus aux ronrons, à l’énergie, aux caresses, aux cadeaux, aux événements ou aux combos.
+- Les fusions affichent leur résultat possible ; une réserve d’un emplacement aide à libérer le plateau.
+- Les quêtes quotidiennes existantes sont complétées par des objectifs hebdomadaires suivis par les actions réelles.
+- Le contrat d’événement se renouvelle chaque jour pendant l’événement de trois jours.
+- Le thème brun sombre, les animations et les sons du navigateur se règlent dans les options.
 
-## Contenu
+## Progression et sauvegarde
 
-- `index.html` : jeu complet, interface en français.
+La partie est enregistrée dans le stockage local du navigateur. La migration vers le nouveau format conserve la progression déjà présente. Les fonctions d’export, d’import et de nouvelle partie avec confirmation restent disponibles. Les sauvegardes ne sont pas synchronisées entre appareils ou navigateurs.
+
+## Fichiers
+
+- `index.html` : jeu, interface et logique de progression.
 - `public/assets/` : sprites du jeu et registre JSON.
 - `src/data/assetRegistry.ts` : registre typé utile pour une future version Vite.
 - `dev/assets/` : viewer pour parcourir les sprites et les chaînes de fusion.

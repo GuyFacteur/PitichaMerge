@@ -25,3 +25,7 @@ Les 8 générateurs réutilisent des sprites existants (copiés dans `generators
 - Dans le jeu statique : `ART` (dans `index.html`) lie un sprite à chaque objet ; si une image manque, l’emoji ou le SVG provisoire s’affiche.
 - Avec Vite : déplacer `public/` à la racine du projet et `setAssetBase('')` ; `src/data/assetRegistry.ts` expose `getAsset(id)`, `assetUrl(id)`, `chainOf('food')`, `preloadAssets([...])`, `findMissingAssets()`.
 - Viewer : ouvrir `dev/assets/index.html` (via GitHub Pages : `/dev/assets/`).
+
+## Extension « La Grande Ronronnerie »
+
+La chaîne **Chatons** et les cinq nouveaux compagnons réutilisent des portraits déjà présents dans `public/assets/cats/`. Les ajouter n’a nécessité ni nouvelle planche source ni modification du registre d’assets. Les planches originales restent utiles si l’on veut redécouper ou remplacer les sprites, mais pas pour lancer le jeu.
