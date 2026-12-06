@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Asset viewer — PitichaMerge</title>
+<style>
+:root{--bg:#fff6ea;--card:#fff;--ink:#3b2a20;--mut:#8a7565;--ln:#ecd9c4;--ac:#e8803a}
+@media(prefers-color-scheme:dark){:root{--bg:#241a15;--card:#33261f;--ink:#f5e6d6;--mut:#b49f8e;--ln:#4a382d}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{position:sticky;top:0;background:var(--bg);padding:10px 14px;border-bottom:1px solid var(--ln);display:flex;gap:8px;flex-wrap:wrap;align-items:center;z-index:5}
+input,select,button{font:inherit;padding:6px 10px;border:1px solid var(--ln);border-radius:8px;background:var(--card);color:var(--ink)}button{cursor:pointer}
+#g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;padding:14px}
+.c{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:8px;font-size:12px}
+.t{height:110px;display:flex;align-items:center;justify-content:center;border-radius:6px;background:conic-gradient(#ccc 25%,#fff 0 50%,#ccc 0 75%,#fff 0) 0 0/16px 16px}
+.t img{max-width:100%;max-height:100%}.m{color:var(--mut)}.bad{outline:2px solid #d33}
+.ch{padding:0 14px 14px}.row{display:flex;gap:6px;align-items:flex-end;margin:6px 0;flex-wrap:wrap}.row .t{width:84px;height:84px}
+</style></head><body>
+<header><b>Asset viewer</b><input id="q" placeholder="Rechercher (nom ou id)"><select id="cat"></select><label><input type="checkbox" id="chains"> Chaînes de fusion</label><button id="chk">Vérifier les images manquantes</button><span id="info" class="m"></span></header>
+<div id="g"></div><div id="ch" class="ch" hidden></div>
+<script>
+// Pour Vite : mettre BASE = ''. Pour GitHub Pages (index.html à la racine) : '../../public'.
+const BASE='../../public';
+let R=[];
+const $=s=>document.querySelector(s);
+fetch(BASE+'/assets/registry.json').then(r=>r.json()).then(d=>{R=d;const cs=[...new Set(R.map(r=>r.category))].sort();$('#cat').innerHTML='<option value="">Toutes les catégories ('+R.length+')</option>'+cs.map(c=>`<option>${c}</option>`).join('');draw()});
+const url=r=>BASE+r.src;
+function draw(){
+ const q=$('#q').value.toLowerCase(),c=$('#cat').value,chains=$('#chains').checked;
+ $('#g').hidden=chains;$('#ch').hidden=!chains;
+ if(chains){const fam={};R.filter(r=>r.type==='merge_item'&&r.level).forEach(r=>(fam[r.family]=fam[r.family]||[]).push(r));
+  $('#ch').innerHTML=Object.entries(fam).sort().map(([f,a])=>`<h3>${f}</h3><div class="row">${a.sort((x,y)=>x.level-y.level).map(r=>`<div title="${r.id}"><div class="t"><img src="${url(r)}" loading="lazy" alt=""></div><div class="m">niv. ${r.level}</div></div>`).join('')}</div>`).join('');return}
+ const L=R.filter(r=>(!c||r.category===c)&&(!q||(r.name+' '+r.id).toLowerCase().includes(q)));
+ $('#info').textContent=L.length+' sprites';
+ $('#g').innerHTML=L.map(r=>`<div class="c"><div class="t"><img src="${url(r)}" loading="lazy" alt="" data-id="${r.id}"></div><b>${r.name}</b><div class="m">${r.id}</div><div class="m">${r.width}×${r.height} · ${r.category}</div><button data-p="${r.src}">Copier le chemin</button></div>`).join('');
+}
+document.addEventListener('click',e=>{const p=e.target.dataset.p;if(p){navigator.clipboard.writeText(p);e.target.textContent='Copié !';setTimeout(()=>e.target.textContent='Copier le chemin',1200)}});
+['q','cat','chains'].forEach(i=>$('#'+i).addEventListener('input',draw));
+$('#chk').onclick=async()=>{let bad=[];await Promise.all(R.map(r=>new Promise(res=>{const i=new Image();i.onload=res;i.onerror=()=>{bad.push(r.id);res()};i.src=url(r)})));
+ $('#info').textContent=bad.length?bad.length+' image(s) manquante(s) : '+bad.join(', '):'Aucune image manquante ('+R.length+' vérifiées)'};
+</script></body></html>
