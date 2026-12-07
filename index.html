@@ -55,7 +55,7 @@ textarea{width:100%;height:70px;border-radius:10px;border:1px solid var(--ln);ba
 <div id="app"></div><div id="ts"></div>
 <script>
 // ===== CONFIG CENTRALISÉE (coûts, récompenses, données) =====
-const K='catparadise_v1',N=35,EMAX=40,RG=30000,CD=45000,TH=[0,25,70,150];
+const K='catparadise_v1',N=35,EMAX=40,RG=33000,CD=48000,TH=[0,25,70,150];
 const CFG={room:[120,300,700],unlock:[60,40],gen:100,sell:5,fill:5};
 const BONUS_DROP=.05;
 // ART : remplacer par des chemins PNG/WebP, ex. ART['food:3']='img/croquette.webp' ; ART['g:food'] ; ART['cat:0']
@@ -238,7 +238,7 @@ return homeTop()+`<div class="card"><h2>🏡 La Grande Ronronnerie</h2><p style=
  <div class="bd">${S.b.map((_,i)=>cell(i)).join('')}</div>
  <div class="card">${info()}</div>
  <div class="card"><h2>Réserve · 1 emplacement</h2><div class="reserveBox"><span>${reserveArt}</span><div style="flex:1"><b>${reserve?(reserve.t==='g'?GEN[reserve.f][0]:FAM[reserve.f].L[reserve.l][0]):'Vide'}</b><small style="display:block">${reserve?'Touchez une case vide pour récupérer.':'Sélectionne un élément puis « Mettre en réserve ».'}</small></div>${reserve?`<button class="b alt ${empty<0?'off':''}" data-a="take">Récupérer</button>`:''}</div></div>
- <div class="row" style="margin:0 0 12px"><button class="b alt" data-a="fill">Recharger l’énergie (${CFG.fill} 💎)</button><small>Régénération : 1 ⚡ toutes les 30 s · maximum ${energyMax()}.</small></div>`},
+ <div class="row" style="margin:0 0 12px"><button class="b alt" data-a="fill">Recharger l’énergie (${CFG.fill} 💎)</button><small>Régénération : 1 ⚡ toutes les 33 s · maximum ${energyMax()}.</small></div>`},
  house(){return ROOMS.map((r,i)=>{const l=S.rm[i],lock=l===0&&S.lv<i+1,cost=l<3?rc(i):0;return `<div class="card"><div class="rm"><div class="sc">${scene(i)}</div><div style="flex:1"><h3>${r.n}</h3><small>Niveau ${l}/3${i<6&&S.ad[i]?' · '+CATS[i].n+' y vit':''}</small><div class="roomBonus"><b>Bonus actif :</b> ${roomBenefit(i,l)}<br><b>Prochain palier :</b> ${l===0?'Débloqué au niveau '+(i+1)+' · '+roomBenefit(i,1):roomNext(i,l)}</div>
  ${l>=3?'<div style="margin-top:6px">✨ Pièce entièrement rénovée</div>':`<div style="margin-top:6px"><button class="b ${lock||S.co<cost?'off':''}" data-a="room" data-i="${i}">${l?'Améliorer':'Débloquer et rénover'} (${cost} 🪙)</button>${lock?'<small> Niveau '+(i+1)+' requis</small>':''}</div>`}</div></div></div>`}).join('')},
  col(){const count=adopted().length,complete=count===CATS.length,kitCount=KIT_UNLOCK.filter(i=>S.ad[i]).length,kitComplete=kitCount===KIT_UNLOCK.length;return `<div class="card"><h2>📖 Album des chats · ${count}/${CATS.length}</h2><small>Chaque palier d’affection rapporte +50 🪙 et +2 💎, puis +3 🪙/h tant que le chat est heureux.</small></div><div class="card"><h3>Famille des Chatons · ${kitCount}/5</h3><small>Réunis Mochi, Plume, Nox, Biscotte et Moka pour recevoir une récompense de famille.</small><div class="row"><button class="b ${kitComplete&&!S.familyClaim?'':'off'}" data-a="family">${S.familyClaim?'Récompense de famille reçue ✓':kitComplete?'Réunir la famille · +300 🪙 +6 💎':'Découvre les cinq chats par fusion'}</button></div></div><div class="card"><h3>Collection complète · ${count}/${CATS.length}</h3><small>Termine aussi l’album des chats déjà présents pour obtenir la récompense finale.</small><div class="row"><button class="b ${complete&&!S.albumClaim?'':'off'}" data-a="album">${S.albumClaim?'Récompense finale reçue ✓':complete?'Terminer l’album · +500 🪙 +10 💎':'Découvre tous les chats'}</button></div></div>`+CATS.map((c,i)=>{
