@@ -17,6 +17,8 @@ Pour lancer le jeu localement, ouvrir `index.html` dans un navigateur.
 - Les quêtes quotidiennes existantes sont complétées par des objectifs hebdomadaires suivis par les actions réelles.
 - Le contrat d’événement se renouvelle chaque jour pendant l’événement de trois jours.
 - Le thème brun sombre, les animations et les sons du navigateur se règlent dans les options.
+- Chaque fusion à partir du cinquième maillon d’un combo a 5 % de chance de faire tomber un objet bonus.
+- Le jardin illustré sert de fond de page et la navigation utilise les six icônes fournies.
 
 ## Progression et sauvegarde
 

@@ -29,3 +29,5 @@ Les 8 générateurs réutilisent des sprites existants (copiés dans `generators
 ## Extension « La Grande Ronronnerie »
 
 La chaîne **Chatons** et les cinq nouveaux compagnons réutilisent des portraits déjà présents dans `public/assets/cats/`. Les ajouter n’a nécessité ni nouvelle planche source ni modification du registre d’assets. Les planches originales restent utiles si l’on veut redécouper ou remplacer les sprites, mais pas pour lancer le jeu.
+
+Le décor de jardin fourni est exporté en `public/assets/backgrounds/piticha-garden.jpg`. La planche d’icônes a été découpée en six PNG transparents et remplace les icônes des onglets sous `public/assets/ui/nav_*.png`.

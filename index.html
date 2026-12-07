@@ -4,19 +4,20 @@
 <title>La Grande Ronronnerie — PitichaMerge</title>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#241a15;--card:#33261f;--ink:#f5e6d6;--mut:#b49f8e;--ac:#e8803a;--ln:#4a382d;--cell:#42322a;--lk:#2c211b;--ok:#70bd91;
+:root{--bg:#241a15;--card:#33261f;--ink:#f5e6d6;--mut:#b49f8e;--ac:#e8803a;--ln:#4a382d;--cell:#42322a;--lk:#2c211b;--ok:#70bd91;--wallpaper-shade:linear-gradient(180deg,rgba(31,21,17,.38),rgba(31,21,17,.6));
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-:root[data-theme="light"]{--bg:#fff6ea;--card:#fff;--ink:#3b2a20;--mut:#8a7565;--ln:#ecd9c4;--cell:#f7e8d3;--lk:#dccab4;--ok:#3f9d6b}
+:root[data-theme="light"]{--bg:#fff6ea;--card:#fff;--ink:#3b2a20;--mut:#8a7565;--ln:#ecd9c4;--cell:#f7e8d3;--lk:#dccab4;--ok:#3f9d6b;--wallpaper-shade:linear-gradient(180deg,rgba(255,244,227,.25),rgba(67,45,34,.43))}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:'Nunito',system-ui,sans-serif;font-weight:600;padding-bottom:84px}
+body{margin:0;background-color:var(--bg);background-image:var(--wallpaper-shade),url('public/assets/backgrounds/piticha-garden.jpg');background-position:center center;background-size:cover;background-attachment:fixed;color:var(--ink);font-family:'Nunito',system-ui,sans-serif;font-weight:600;padding-bottom:84px}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
 #app{max-width:560px;margin:0 auto}
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--ln)}
 .hl{flex:1;min-width:70px}.xb{height:8px;border-radius:9px;background:var(--ln);margin-top:4px;overflow:hidden}.xb i{display:block;height:100%;background:var(--ac)}
 .rs{display:flex;gap:8px;font-size:14px;flex-wrap:wrap;justify-content:flex-end}.rs span{background:var(--card);border-radius:20px;padding:3px 9px;border:1px solid var(--ln)}
 main{padding:12px}
-.card{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:12px;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:12px;margin-bottom:12px;box-shadow:0 8px 24px rgba(20,12,8,.2)}
+@supports (background:color-mix(in srgb,white 50%,transparent)){.card{background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(3px)}}
 h2{margin:0 0 8px;font-size:18px;font-weight:800}h3{margin:0;font-size:15px;font-weight:800}
 .mut,small{color:var(--mut)}
 .b{background:var(--ac);color:#fff;border:0;border-radius:12px;padding:8px 12px;font:inherit;font-weight:800;cursor:pointer}
@@ -42,20 +43,21 @@ h2{margin:0 0 8px;font-size:18px;font-weight:800}h3{margin:0;font-size:15px;font
 .no-motion *,.no-motion *::before,.no-motion *::after{animation:none!important;scroll-behavior:auto!important}
 button:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--ln);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px);z-index:9}
-nav button{flex:1;max-width:112px;background:none;border:0;padding:8px 2px;font:inherit;font-size:11px;color:var(--mut);cursor:pointer}nav button b{display:block;font-size:20px}nav .on{color:var(--ac)}
+nav button{flex:1;max-width:112px;background:none;border:0;padding:7px 2px;font:inherit;font-size:10px;line-height:1.05;color:var(--mut);cursor:pointer}nav button b{display:grid;place-items:center;height:40px;font-size:20px}nav button b img{height:38px;width:38px;object-fit:contain}nav button .nav-label{display:block;font-size:10px;line-height:1.05;white-space:nowrap;margin-top:1px}nav .on{color:var(--ac)}
 #ts{position:fixed;top:calc(64px + env(safe-area-inset-top,0px));left:0;right:0;z-index:20;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
 .t{background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:20px;font-size:14px;animation:pop .3s}
-img.cs{object-fit:contain}.rs img{width:20px;height:20px;vertical-align:-5px}.sc img.rim{width:96px;height:auto}.rim.l1{filter:saturate(.75) brightness(.95)}.rim.l3{filter:drop-shadow(0 0 6px #f6c177)}nav button b img{height:38px;width:auto;max-width:100%}
+img.cs{object-fit:contain}.rs img{width:20px;height:20px;vertical-align:-5px}.sc img.rim{width:96px;height:auto}.rim.l1{filter:saturate(.75) brightness(.95)}.rim.l3{filter:drop-shadow(0 0 6px #f6c177)}nav button b img{height:38px;width:38px;max-width:100%;object-fit:contain}
 .lk2{opacity:.5;filter:grayscale(1)}nav small{display:block}.ec{font-size:44px;text-align:center}.ec img{width:56px}
 textarea{width:100%;height:70px;border-radius:10px;border:1px solid var(--ln);background:var(--cell);color:var(--ink);font-size:11px}
 .row{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}details{margin-top:8px}
-@media(max-width:420px){header{gap:5px;padding:8px}.rs{gap:4px;font-size:12px}.rs span{padding:3px 6px}main{padding:8px}.card{padding:10px}.rm{gap:7px}.sc{min-width:72px;font-size:26px}.sc img.rim{width:72px}nav button{font-size:10px;padding:7px 1px}nav button b{font-size:18px}nav button b img{height:30px}.o{gap:5px}.or{font-size:11px}}
+@media(max-width:420px){header{gap:5px;padding:8px}.rs{gap:4px;font-size:12px}.rs span{padding:3px 6px}main{padding:8px}.card{padding:10px}.rm{gap:7px}.sc{min-width:72px;font-size:26px}.sc img.rim{width:72px}nav button{font-size:10px;padding:7px 1px}nav button b{height:32px;font-size:18px}nav button b img{height:30px;width:30px}.nav-label{font-size:9px!important}.o{gap:5px}.or{font-size:11px}}
 </style></head><body>
 <div id="app"></div><div id="ts"></div>
 <script>
 // ===== CONFIG CENTRALISÉE (coûts, récompenses, données) =====
 const K='catparadise_v1',N=35,EMAX=40,RG=30000,CD=45000,TH=[0,25,70,150];
 const CFG={room:[120,300,700],unlock:[60,40],gen:100,sell:5,fill:5};
+const BONUS_DROP=.05;
 // ART : remplacer par des chemins PNG/WebP, ex. ART['food:3']='img/croquette.webp' ; ART['g:food'] ; ART['cat:0']
 const ASSET_BASE='public';
 const ART_IDS={"food:0":"/assets/merge_items/food/food_kibble_level_01.png","food:1":"/assets/merge_items/food/food_bowl_level_02.png","food:2":"/assets/merge_items/food/food_bag_level_03.png","food:3":"/assets/merge_items/food/food_bag_premium_level_04.png","food:4":"/assets/merge_items/food/food_can_level_05.png","food:5":"/assets/merge_items/food/food_plate_level_06.png","food:6":"/assets/merge_items/food/food_salmon_level_07.png","toys:0":"/assets/merge_items/toys/toys_yarn_level_01.png","toys:1":"/assets/merge_items/toys/toys_yarn_balls_level_02.png","toys:2":"/assets/merge_items/toys/toys_mouse_level_03.png","toys:3":"/assets/merge_items/toys/toys_feathers_level_04.png","toys:4":"/assets/merge_items/toys/toys_wand_level_05.png","toys:5":"/assets/merge_items/toys/toys_tunnel_level_06.png","toys:6":"/assets/merge_items/toys/toys_tower_level_07.png","comfort:0":"/assets/merge_items/beds/beds_cloth_level_01.png","comfort:1":"/assets/merge_items/beds/beds_cushion_level_02.png","comfort:2":"/assets/merge_items/beds/beds_cushion_paw_level_03.png","comfort:3":"/assets/merge_items/beds/beds_basket_round_level_04.png","comfort:4":"/assets/merge_items/beds/beds_basket_ears_level_05.png","comfort:5":"/assets/merge_items/beds/beds_dome_level_06.png","comfort:6":"/assets/merge_items/beds/beds_post_level_07.png","groom:0":"/assets/merge_items/grooming/grooming_comb_level_01.png","groom:1":"/assets/merge_items/grooming/grooming_brush_level_02.png","groom:2":"/assets/merge_items/grooming/grooming_slicker_level_03.png","groom:3":"/assets/merge_items/grooming/grooming_glove_level_04.png","groom:4":"/assets/merge_items/grooming/grooming_clippers_level_05.png","groom:5":"/assets/merge_items/grooming/grooming_bottle_level_06.png","groom:6":"/assets/merge_items/grooming/grooming_basket_level_07.png","g:food":"/assets/generators/generator_food.png","g:toys":"/assets/generators/generator_toys.png","g:comfort":"/assets/generators/generator_storage.png","g:groom":"/assets/generators/generator_grooming.png","cat:0":"/assets/cats/cat_orange_01.png","cat:1":"/assets/cats/cat_siamese_01.png","cat:2":"/assets/cats/cat_black_01.png","cat:3":"/assets/cats/cat_persian_01.png","cat:4":"/assets/cats/cat_maine_coon_01.png","cat:5":"/assets/cats/cat_grey_tabby_01.png","room:0":"/assets/rooms/room_salon.png","room:1":"/assets/rooms/room_cuisine.png","room:2":"/assets/rooms/room_chambre.png","room:3":"/assets/rooms/room_salle_de_bain.png","room:4":"/assets/rooms/room_terrasse.png","room:5":"/assets/rooms/room_salle_de_jeux.png","r:coin":"/assets/resources/resource_coins.png","r:gem":"/assets/resources/resource_diamonds.png","r:bolt":"/assets/resources/resource_energy.png","n:home":"/assets/ui/nav_home.png","n:merge":"/assets/ui/nav_merge.png","n:house":"/assets/ui/nav_house.png","n:col":"/assets/ui/nav_album.png","n:quest":"/assets/ui/nav_quests.png","ev:noel0":"/assets/events/event_christmas_hat.png","ev:noel1":"/assets/events/event_christmas_gift.png","ev:noel2":"/assets/events/event_christmas_wreath.png","ev:hallo0":"/assets/events/event_halloween_pumpkin.png","ev:hallo1":"/assets/events/event_halloween_witch_hat.png","ev:hallo2":"/assets/events/event_halloween_ghost_cat.png","ev:chaton0":"/assets/events/event_spring_blossom.png","ev:chaton1":"/assets/events/event_easter_basket.png","ev:chaton2":"/assets/events/event_summer_sunflowers.png","ev:gourm0":"/assets/merge_items/food/sweets_cupcake_level_01.png","ev:gourm1":"/assets/merge_items/food/sweets_flan_level_02.png","ev:gourm2":"/assets/merge_items/food/sweets_cake_level_05.png","n:event":"/assets/ui/nav_events.png"};
@@ -267,7 +269,7 @@ function evTok(n){if(S.lv>=TL.event){evSync();S.ev.tok+=n+(n>0?Math.ceil(S.rm[4]
 let cb=0,cbT=0;
 function combo(l){const n=now();cb=n-cbT<6000+S.rm[5]*2000?cb+1:1;cbT=n;if(l>=2)evTok(1);
 if(cb>=3){const coins=cb*(3+S.rm[5]);S.co+=coins;toast('Combo ×'+cb+' ! +'+coins+' 🪙')}
-if(cb>=5){const e=S.b.indexOf(null),f=unlFam();if(e>=0){S.b[e]={t:'i',f:f[rnd(f.length)],l:1};fx=e;toast('Objet bonus offert !')}}}
+if(cb>=5&&Math.random()<BONUS_DROP){const e=S.b.indexOf(null),f=unlFam();if(e>=0){S.b[e]={t:'i',f:f[rnd(f.length)],l:1};fx=e;toast('Objet bonus offert !')}}}
 const purrRate=()=>Math.round(adopted().reduce((a,i)=>a+4+3*tier(S.af[i]),0)*(1+.08*S.rm[0]));
 const offlineHours=()=>8+2*S.rm[0];
 const purrAccrued=()=>Math.floor(Math.min(now()-S.pu,offlineHours()*36e5)/36e5*purrRate());
@@ -282,7 +284,7 @@ return `<div class="card"><h2>${e.e} ${e.n}</h2><small>Fin dans ${fmtL(end-now()
 const NAV=[['home','🏡','Accueil'],['merge','🧩','Merge'],['house','🔨','Maison'],['quest','🎯','Quêtes'],['col','📖','Collection'],['event','🎪','Événements']];
 function render(){daily();weeklySync();tick();if(S.lv<TL[tab])tab='home';document.documentElement.dataset.theme=S.opt.theme;document.body.classList.toggle('no-motion',!S.opt.motion);$('#app').innerHTML=head()+'<main>'+V[tab]()+'</main>';
 let n=$('nav');if(!n){n=document.createElement('nav');document.body.appendChild(n)}
-n.innerHTML=NAV.map(x=>{const lk=S.lv<TL[x[0]];return `<button class="${tab===x[0]?'on':''}${lk?' lk2':''}" data-a="tab" data-i="${x[0]}"><b>${art('n:'+x[0],x[1])}</b>${lk?'🔒 niv. '+TL[x[0]]:(ART['n:'+x[0]]?'':x[2])}</button>`}).join('');
+n.innerHTML=NAV.map(x=>{const lk=S.lv<TL[x[0]];return `<button aria-label="${x[2]}" title="${x[2]}" aria-current="${tab===x[0]?'page':'false'}" class="${tab===x[0]?'on':''}${lk?' lk2':''}" data-a="tab" data-i="${x[0]}"><b>${art('n:'+x[0],x[1])}</b><small class="nav-label">${lk?'🔒 niv. '+TL[x[0]]:x[2]}</small></button>`}).join('');
 fx=-1;save();upd()}
 function upd(){tick();const e=$('#en');if(e)e.textContent=S.en+'/'+energyMax();const t=$('#et');if(t)t.textContent=S.en<energyMax()?'+1 dans '+fmt(RG-(now()-S.et)):'plein';
 let re=false;document.querySelectorAll('[data-cd]').forEach(x=>{const r=x.dataset.cd-now();if(r<=0)re=true;else x.textContent=fmt(r)});document.querySelectorAll('[data-petcd]').forEach(x=>{const r=Number(x.dataset.petcd)-now();x.disabled=r>0;x.textContent=r>0?fmt(r):'Caresser'});if(re)render()}
