@@ -22,7 +22,14 @@ Pour lancer le jeu localement, ouvrir `index.html` dans un navigateur.
 
 ## Progression et sauvegarde
 
-La partie est enregistrée dans le stockage local du navigateur. La migration vers le nouveau format conserve la progression déjà présente. Les fonctions d’export, d’import et de nouvelle partie avec confirmation restent disponibles. Les sauvegardes ne sont pas synchronisées entre appareils ou navigateurs.
+La progression reste enregistrée dans le navigateur et le jeu reste jouable hors ligne. Après confirmation de l’e-mail et connexion, la partie est synchronisée dans le projet Supabase PitichaMerge. Si la partie locale et la partie cloud divergent, le joueur choisit laquelle garder ; l’autre copie est conservée sur l’appareil. L’export, l’import, la migration des anciennes sauvegardes et la nouvelle partie avec confirmation restent disponibles. La table game_saves n’expose que les sauvegardes du compte connecté grâce à la sécurité RLS.
+
+Pour les e-mails de confirmation, régler dans Supabase Auth → URL Configuration :
+
+- Site URL : https://guyfacteur.github.io/PitichaMerge/
+- Additional Redirect URL : https://guyfacteur.github.io/PitichaMerge/
+
+Le projet utilise uniquement la clé publique Supabase côté navigateur ; la table est protégée par RLS. La clé service_role ne doit jamais être ajoutée au site.
 
 ## Fichiers
 
