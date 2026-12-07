@@ -8,6 +8,8 @@
 
 Pour lancer le jeu localement, ouvrir `index.html` dans un navigateur.
 
+Sur téléphone, ouvrir le lien dans le navigateur puis choisir « Ajouter à l’écran d’accueil » pour installer PitichaMerge avec son icône.
+
 ## Cette mise à jour
 
 - Une chaîne de fusion **Chatons** en sept paliers débloque Mochi, Plume, Nox, Biscotte et Moka. Les six chats déjà présents et leurs sauvegardes sont conservés.
