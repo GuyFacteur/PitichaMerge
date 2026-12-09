@@ -42,3 +42,9 @@ Le projet utilise uniquement la clé publique Supabase côté navigateur ; la ta
 - `README_ASSETS.md` : rapport d’intégration et limites connues des assets.
 
 Les planches originales mentionnées dans le rapport d’assets ne sont pas nécessaires pour jouer ; elles ne sont pas incluses dans cette livraison.
+
+## Générateurs et sprites
+
+Jardin, cuisine, atelier et panier à linge arrivent aux niveaux 5 à 8. Le cadenas individuel protège la position du générateur.
+
+283 PNG, 277 entrées au registre, 95 clés ART_IDS. En incluant les portraits et alias ajoutés au lancement, le jeu référence 103 chemins PNG distincts. 174 chemins du registre restent en réserve. Aucun fichier référencé ne manque. La comparaison SHA-256 trouve 8 paires strictement identiques.

@@ -12,7 +12,7 @@ Planches sources : `_dev/originals/sheet_1.png`, `_dev/originals/sheet_2.png` (n
 | Sprites uniques au registre | 269 + 8 générateurs = 277 |
 | À vérifier à la main (`public/assets/_review/`) | 3 |
 | Entrées du registre sans fichier | 0 |
-| Sprites utilisés dans le jeu (ART) | 56 |
+| Clés explicites dans ART_IDS | 95 |
 
 Répartition : accessories 14, beds 8, buildings 1, cat_expressions 14, cats 18, crafting 17, decorations 13, events 11, food 24, furniture 21, generators 8, grooming 17, outdoor 16, plants 21, resources 10, rooms 7, toys 9, ui 48.
 
@@ -31,3 +31,7 @@ Les 8 générateurs réutilisent des sprites existants (copiés dans `generators
 La chaîne **Chatons** et les cinq nouveaux compagnons réutilisent des portraits déjà présents dans `public/assets/cats/`. Les ajouter n’a nécessité ni nouvelle planche source ni modification du registre d’assets. Les planches originales restent utiles si l’on veut redécouper ou remplacer les sprites, mais pas pour lancer le jeu.
 
 Le décor de jardin fourni est exporté en `public/assets/backgrounds/piticha-garden.jpg`. La planche d’icônes a été découpée en six PNG transparents et remplace les icônes des onglets sous `public/assets/ui/nav_*.png`.
+
+## Audit du checkout
+
+283 PNG, 277 entrées au registre, 95 clés ART_IDS. En incluant les portraits et alias ajoutés au lancement, le jeu référence 103 chemins PNG distincts. 174 chemins du registre restent en réserve. Aucun fichier référencé ne manque. La comparaison SHA-256 trouve 8 paires strictement identiques. Les copies des générateurs conservent leur chemin public.
