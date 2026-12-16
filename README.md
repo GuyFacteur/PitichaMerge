@@ -55,3 +55,6 @@ Jardin, cuisine, atelier et panier à linge arrivent aux niveaux 5 à 8. Le cade
 - L’Atelier des pattes offre deux améliorations (niveaux 2 et 5), pour fusionner à la demande jusqu’à une ou trois paires libres. Les quantités requises par les commandes, y compris le contrat événementiel, restent réservées. Les fusions d’atelier comptent pour la progression mais ne déclenchent pas de combo automatique.
 - Un chat du refuge laisse chaque jour un petit mot à débloquer par quatre fusions et une commande. Les mots restent dans la boîte aux lettres.
 - Les sauvegardes de la version actuelle conservent leur clé et leur format ; trois champs optionnels complètent la progression. Pour héberger un aperçu indépendant, utiliser PREVIEW=true et retirer le script Supabase : aucune session ni sauvegarde de production n’est utilisée.
+
+### À la lueur des lanternes
+Le décor peint du refuge est optimisé en WebP. Les styles dans lueur.css habillent également le plateau, le carnet de recettes, la boîte aux lettres et les pages secondaires. Les coûts, recettes et sauvegardes ne sont pas modifiés.

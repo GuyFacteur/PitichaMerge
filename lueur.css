@@ -1,0 +1,64 @@
+/* La Grande Ronronnerie — édition À la lueur des lanternes */
+:root,:root[data-theme="light"]{
+ --bg:#f4ebde;--card:#fff8ed;--ink:#322640;--mut:#635869;--ln:#dcc8b5;--cell:#efe2cd;--lk:#e4d7ce;
+ --ok:#486651;--ac:#72578a;--wood:#52372e;--wood-hi:#8a5e47;--trim:#b8925b;
+ --panel-shadow:#3b254024;--wax:#963f58;--paper:#fbefd9;--paper-ink:#3d2c3b;--world:#e6d5e0;
+}
+:root[data-theme="dark"]{
+ --bg:#171523;--card:#252136;--ink:#fff1dc;--mut:#c9b9ce;--ln:#51435e;--cell:#343047;--lk:#211e30;
+ --ok:#aac697;--ac:#bda4e2;--wood:#37263c;--wood-hi:#654558;--trim:#aa7955;
+ --panel-shadow:#09061472;--wax:#d1899d;--paper:#f6e5ce;--paper-ink:#3b2940;--world:#3b2d49;
+}
+body{background:radial-gradient(ellipse at 50% 140px,var(--world),var(--bg) 610px);letter-spacing:.002em}
+body::after{background:linear-gradient(180deg,var(--bg) 5%,transparent 34%,var(--bg) 87%),url('public/assets/backgrounds/lanternes.webp') center 45%/cover;opacity:.22}
+header{background:var(--bg);border-bottom-color:var(--ln)}
+.brand{letter-spacing:-.04em}.brand small{color:var(--mut);letter-spacing:.14em}.xb{height:5px}.xb i{border-radius:8px}
+.rs span{background:var(--cell);border-color:var(--ln);font-weight:850}
+main{padding-top:12px}
+h1,h2,.storyname{font-family:Georgia,'Times New Roman',serif;color:inherit}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:18px;box-shadow:0 3px 7px var(--panel-shadow)}
+.b{background:#694a85;border:1px solid #fff3;box-shadow:0 2px 0 #160b2b4d;color:#fff4df}
+.b:not(:disabled):active{transform:translateY(1px);box-shadow:none}
+.b.alt{background:var(--cell);color:var(--ink);border-color:var(--ln);box-shadow:none}
+.poster{background:#211b36;border-radius:20px;min-height:320px;padding:20px;border-color:#ad8558;box-shadow:0 8px 26px #0e091b6e}
+.poster:before{background-image:linear-gradient(90deg,#211729ed 0%,#29203c98 43%,#20132f04 79%),linear-gradient(0deg,#181021cb,transparent 58%),url('public/assets/backgrounds/lanternes.webp'),url('public/assets/backgrounds/piticha-garden.jpg');background-position:center,center,center 55%,center;background-size:cover}
+.poster:after{inset:8px;border-color:#ffdc9a63;border-radius:14px}
+.poster .intro{padding-bottom:4px}.poster .eyebrow{color:#ffdc9b;letter-spacing:.19em}
+.poster h1{max-width:9ch;font-size:clamp(2.4rem,8vw,4.35rem);font-weight:700;line-height:.96;letter-spacing:-.055em;text-wrap:balance;margin:.27em 0}
+.poster p{color:#fff1de;font-size:.95rem;line-height:1.35;max-width:24ch}
+.poster .b{color:#3f2a32;background:linear-gradient(#ffe1a8,#eeb777);border:1px solid #ffe4ae;box-shadow:0 3px 0 #71462f}
+.poster .catArt{width:clamp(142px,43%,263px);right:0;bottom:2%;filter:drop-shadow(0 11px 9px #1a0d27c9) drop-shadow(0 0 11px #ffd5983b)}
+.poster .season{position:absolute;top:17px;right:17px;z-index:1;display:flex;align-items:center;gap:6px;padding:6px 9px;border-radius:5px;border:1px solid #ffdc9a70;background:#20172ccb;color:#ffdc9c;font-size:.62rem;font-weight:900;letter-spacing:.13em;text-transform:uppercase}
+.poster .season:before{content:"";width:6px;height:6px;border-radius:50%;background:#ffcb78;box-shadow:0 0 9px #ffae46}
+.stories{position:relative;overflow:hidden;padding:15px 16px 13px;border:1px solid #a68a67;color:var(--paper-ink);background:repeating-linear-gradient(0deg,transparent 0 24px,#8c627414 24px 25px),var(--paper)}
+:root[data-theme] .stories{background:repeating-linear-gradient(0deg,transparent 0 24px,#8c627414 24px 25px),var(--paper)}
+.stories .eyebrow{color:#69466d}.stories .progresses span{background:#ddc8d681;border:1px solid #c7a6bb}.stories summary{font-size:.87rem}.stories img.cs{background:#fffaf0;border:1px solid #ccaf8c;padding:3px;transform:rotate(-4deg);box-shadow:2px 3px 0 #a15d5130}
+.stories .rm{padding-right:45px}.stories:after{content:"";position:absolute;right:15px;top:16px;width:32px;height:32px;border-radius:50%;background:radial-gradient(circle at 35% 31%,#cf7d89,#8e4058 74%);border:2px double #f2b2aa;box-shadow:1px 3px 2px #623f4b52;pointer-events:none}
+.stories:before{content:"♥";position:absolute;right:23px;top:20px;z-index:2;color:#fff3dc;font-size:18px;pointer-events:none}
+.focusOrder{box-shadow:0 3px 9px var(--panel-shadow);background:var(--card);border-radius:15px}
+.face .cs{background:var(--cell);border:1px solid var(--ln);border-radius:12px;padding:2px}
+.orderMid b{font-family:Georgia,serif;font-size:.99rem}.orderPick [aria-pressed=true]{background:#765892}.focusOrder.ready .orderBtns .b{background:#41644d}
+.req{background:var(--cell);box-shadow:inset 0 1px 0 #ffffff17}.req:hover{border-color:var(--ac)}
+.bench{letter-spacing:.025em}.bench .b{border-radius:7px}
+.bd{gap:4px;padding:6px;border:1px solid var(--trim);background:repeating-linear-gradient(173deg,transparent 0 11px,#f9c4891c 12px,#f9c48903 13px 22px),linear-gradient(150deg,var(--wood-hi),var(--wood));box-shadow:inset 0 1px 0 #f6c98a75,inset 0 -3px 0 #0005,0 4px 10px var(--panel-shadow);border-radius:13px}
+.c{background:linear-gradient(#ffffff09,#0001),var(--cell);border:1px solid #ffffff0f;box-shadow:inset 0 1px 1px #0003,inset 0 -1px 0 #fff2;border-radius:7px}
+.c.g:not(.s){border-color:#d6a467;background:radial-gradient(ellipse at 42% 23%,#f0ca8360,transparent 75%),var(--cell)}
+.c.lk{opacity:1;background:repeating-linear-gradient(135deg,#d9afb911 0 2px,transparent 2px 6px),var(--lk)}
+.c.s{outline-color:var(--ac);box-shadow:inset 0 0 8px #c387e367}.c.target:not(.s){border-bottom:2px solid #c88d48}
+.c.pop::after{content:"";position:absolute;inset:3px;border-radius:6px;pointer-events:none;animation:magic .45s ease-out both}
+@keyframes magic{0%{box-shadow:inset 0 0 16px #fdeaaf,0 0 13px #fae3c2;opacity:1}100%{opacity:0}}
+.recipe{background:var(--paper);color:var(--paper-ink);border-color:#be916e}
+.recipe .smallnote{color:#674d62}.recipe .eyebrow{color:#704f7c}
+.recipe li{position:relative;background:#b095b324;border:1px solid #ae83ab49}
+.recipe li:first-child{background:#e8c99e77;border:1px solid #a36e445c}
+.recipe li:last-child{border-color:#735985;background:#ae90c052}
+.recipe li .duo{color:#584364}.recipeInner{padding:18px}.recipeTop .b.alt{background:#694879;color:#fff4df;border-color:#fff3}
+.chapter{position:relative;isolation:isolate;overflow:hidden;min-height:108px;padding:15px 16px;display:grid;align-content:center;border:1px solid var(--ln);border-radius:18px;margin:0 0 10px;color:#fff3df;background:linear-gradient(95deg,#32203c,#563658 66%,#65475e)}
+.chapter h1{font-size:clamp(1.7rem,6.8vw,2.4rem);line-height:1;margin:4px 0;max-width:70%;text-wrap:balance}.chapter p{margin:0;max-width:68%;font-size:.82rem;color:#f8dfdb}.chapter .eyebrow{color:#f4cb90}
+.chapter img{position:absolute;right:5px;bottom:-6px;width:30%;height:118%;object-fit:contain;z-index:-1;filter:drop-shadow(0 4px 7px #160e1b99)}
+nav{background:var(--card);box-shadow:0 -4px 16px var(--panel-shadow)}nav button.on{background:#694a85;color:#fff3dd;border-radius:12px}nav button.on b img{filter:drop-shadow(0 0 6px #f6d2a775)}nav button.lk2{opacity:.63}
+@media(min-width:700px){.poster{min-height:365px}.poster .intro{padding:7px 0 7px 8px}}
+@media(max-width:390px){.poster{min-height:288px;padding:17px}.poster .catArt{right:-2%;bottom:16%}.poster h1{font-size:clamp(2rem,8.1vw,2.55rem)}}
+@media(max-width:350px){.poster .catArt{width:129px;right:-5%}.poster .season{font-size:.55rem}.poster p{max-width:19ch}}
+@media(max-height:650px){main{padding-top:7px}.bd{gap:3px;padding:4px}.bd .c{max-height:38px}}
+@media(prefers-reduced-motion:reduce){.c.pop::after{animation:none;display:none}}
