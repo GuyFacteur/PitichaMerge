@@ -48,3 +48,10 @@ Les planches originales mentionnées dans le rapport d’assets ne sont pas néc
 Jardin, cuisine, atelier et panier à linge arrivent aux niveaux 5 à 8. Le cadenas individuel protège la position du générateur.
 
 283 PNG, 277 entrées au registre, 95 clés ART_IDS. En incluant les portraits et alias ajoutés au lancement, le jeu référence 103 chemins PNG distincts. 174 chemins du registre restent en réserve. Aucun fichier référencé ne manque. La comparaison SHA-256 trouve 8 paires strictement identiques.
+
+## Refonte · La Grande Ronronnerie
+
+- Le plateau et les commandes partagent le même écran. Toucher un objet ouvre sa recette, avec les sprites d’origine et un raccourci vers le générateur sans production automatique.
+- L’Atelier des pattes offre deux améliorations (niveaux 2 et 5), pour fusionner à la demande jusqu’à une ou trois paires libres. Les quantités requises par les commandes, y compris le contrat événementiel, restent réservées. Les fusions d’atelier comptent pour la progression mais ne déclenchent pas de combo automatique.
+- Un chat du refuge laisse chaque jour un petit mot à débloquer par quatre fusions et une commande. Les mots restent dans la boîte aux lettres.
+- Les sauvegardes de la version actuelle conservent leur clé et leur format ; trois champs optionnels complètent la progression. Pour héberger un aperçu indépendant, utiliser PREVIEW=true et retirer le script Supabase : aucune session ni sauvegarde de production n’est utilisée.

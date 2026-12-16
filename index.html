@@ -63,14 +63,15 @@ textarea{width:100%;height:70px;border-radius:10px;border:1px solid var(--ln);ba
 .generator{position:fixed;bottom:calc(64px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(96%,540px);max-height:50vh;overflow:auto;background:var(--card);border:2px solid var(--ln);border-radius:16px;padding:10px;z-index:8}.card:has(.generator){backdrop-filter:none;border:0;padding:0}.dismiss{float:right;min-width:36px;min-height:36px;font:inherit}.generator .b:disabled{opacity:.65}.generator>div{margin-top:5px}
 body:has(.generator) main{padding-bottom:180px}summary{cursor:pointer;font-weight:800;padding:6px}
 .sectionJump{display:none}@media(max-width:600px){.sectionJump{display:block;max-width:100%;min-height:40px;margin-bottom:8px;background:var(--card);color:var(--ink);font:inherit;border:1px solid var(--ln);border-radius:10px}.card{scroll-margin-top:calc(75px + env(safe-area-inset-top))}}
-</style></head><body>
+</style><link rel="stylesheet" href="ronronnerie.css"></head><body>
 <div id="app"></div><div id="ts" role="status"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
 <script>
 // ===== CONFIG CENTRALISÉE (coûts, récompenses, données) =====
-const K='catparadise_v1',N=35,EMAX=40,RG=33000,CD=48000,TH=[0,25,70,150];
+const PREVIEW=false;
+const K=PREVIEW?'pitichamerge_ronronnerie_preview_v1':'catparadise_v1',N=35,EMAX=40,RG=33000,CD=48000,TH=[0,25,70,150];
 const SUPABASE_URL='https://kyrjwqkbfvtldjdrwhkg.supabase.co',SUPABASE_KEY='sb_publishable_8zxBL3rP1FWS5Chc84O2Vw__Cx7Ibx9',CLOUD_META=K+'_cloud_meta';
-const cloudClient=window.supabase&&window.supabase.createClient?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
+const cloudClient=!PREVIEW&&window.supabase&&window.supabase.createClient?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
 let localSaveAtLaunch=false;try{localSaveAtLaunch=!!localStorage.getItem(K)}catch(e){}
 const CFG={room:[120,300,700],unlock:[60,40],gen:100,sell:5,fill:5};
 const BONUS_DROP=.05;
@@ -114,14 +115,14 @@ const WQ=[['wm','Fusionner 25 objets','mg',25,{co:180,di:3}],['wo','Livrer 8 com
 const MQ=[['m1','Adopter 3 chats',()=>adopted().length,3,{co:150,di:3}],['m2','Atteindre le niveau 5',()=>S.lv,5,{co:200,di:5}],['m3','Créer un objet de niveau 6',()=>S.mx,6,{co:300,di:5}],['m4','Rénover une pièce au niveau 3',()=>Math.max(...S.rm),3,{co:250,di:4}]];
 
 // ===== ÉTAT & SAUVEGARDE =====
-let S,sel=null,fx=-1,tab='home',svt='',armed=false;
+let S,sel=null,fx=-1,tab='home',svt='',armed=false,orderIndex=0,recipeData=null;
 const $=s=>document.querySelector(s),rnd=n=>Math.floor(Math.random()*n),now=()=>Date.now();
 const need=()=>20+S.lv*15,fmt=ms=>{const s=Math.ceil(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const gmax=c=>5+c.lv,gcd=c=>CD*Math.pow(.9,c.lv-1);
 function mkB(){const b=Array(N).fill(null).map((_,i)=>i>=25?'L':null);
 b[0]={t:'g',f:'food',lv:1,ch:6,cd:0};b[1]={t:'g',f:'toys',lv:1,ch:6,cd:0};
 [[2,'food',0],[3,'food',0],[4,'toys',0],[5,'toys',1],[7,'food',1],[8,'toys',0]].forEach(([i,f,l])=>b[i]={t:'i',f,l});return b}
-const def=()=>({v:2,lv:1,xp:0,co:150,di:5,en:EMAX,et:now(),b:mkB(),rm:[1,0,0,0,0,0],af:Array(CATS.length).fill(0),ad:CATS.map((_,i)=>i===0),od:[],mx:1,d:{day:'',mg:0,od:0,up:0,gf:0,cl:[]},w:{key:'',mg:0,od:0,up:0,cl:[]},qm:[],ev:{k:-1,tok:0,cl:[],o:null,od:''},col:[],albumClaim:false,familyClaim:false,pg:[],reserve:null,opt:{theme:'dark',motion:true,sound:false},g:{d:'',s:0},pu:now(),pc:{}});
+const def=()=>({v:2,lv:1,xp:0,co:150,di:5,en:EMAX,et:now(),b:mkB(),rm:[1,0,0,0,0,0],af:Array(CATS.length).fill(0),ad:CATS.map((_,i)=>i===0),od:[],mx:1,d:{day:'',mg:0,od:0,up:0,gf:0,cl:[]},w:{key:'',mg:0,od:0,up:0,cl:[]},qm:[],ev:{k:-1,tok:0,cl:[],o:null,od:''},col:[],albumClaim:false,familyClaim:false,pg:[],reserve:null,opt:{theme:'dark',motion:true,sound:false},g:{d:'',s:0},pu:now(),pc:{},atelier:0,visitClaim:'',letters:[]});
 function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}cloudSaveSoon()}
 let cloudUser=null,cloudStatus='Sauvegarde locale active',cloudReady=false,cloudConflict=null,cloudBusy=false,cloudDirty=false,cloudTimer=null,cloudLoadingUser='',cloudHandledUser='',launchSnapshot='';
 function stableSnapshot(value){const tidy=v=>Array.isArray(v)?v.map(tidy):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().map(k=>[k,tidy(v[k])])):v;return JSON.stringify(tidy(value))}
@@ -131,7 +132,7 @@ function readCloudMeta(){try{return JSON.parse(localStorage.getItem(CLOUD_META)|
 function writeCloudMeta(userId,data,at){try{localStorage.setItem(CLOUD_META,JSON.stringify({userId:userId,snapshot:stableSnapshot(data),at:at||new Date().toISOString()}))}catch(e){}}
 function cloudSaveSoon(){if(!cloudClient||!cloudUser||!cloudReady||cloudConflict)return;cloudDirty=true;clearTimeout(cloudTimer);cloudTimer=setTimeout(()=>{cloudTimer=null;if(cloudBusy){cloudSaveSoon();return}if(!cloudDirty)return;const data=JSON.parse(JSON.stringify(S));cloudDirty=false;cloudWriteNow(data)},900)}
 async function cloudWriteNow(payload){const user=cloudUser;if(!cloudClient||!user)return false;const data=JSON.parse(JSON.stringify(payload));cloudBusy=true;setCloudStatus('Synchronisation en cours…');try{const result=await cloudClient.from('game_saves').upsert({user_id:user.id,save_data:data,schema_version:1,updated_at:new Date().toISOString()},{onConflict:'user_id'}).select('updated_at').single();if(result.error)throw result.error;if(!cloudUser||cloudUser.id!==user.id)return false;writeCloudMeta(user.id,data,result.data&&result.data.updated_at);setCloudStatus('Sauvegarde synchronisée');return true}catch(e){setCloudStatus('Cloud indisponible · la sauvegarde locale est conservée');return false}finally{cloudBusy=false}}
-function applyCloudSave(userId,data,at){S=stateFrom(data);placePendingGenerators();cloudConflict=null;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}writeCloudMeta(userId,S,at);cloudReady=true;setCloudStatus('Sauvegarde cloud chargée');render()}
+function applyCloudSave(userId,data,at){S=stateFrom(data);ensureOrders();placePendingGenerators();cloudConflict=null;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}writeCloudMeta(userId,S,at);cloudReady=true;setCloudStatus('Sauvegarde cloud chargée');render()}
 async function cloudSession(user){if(!user){cloudUser=null;cloudReady=false;cloudConflict=null;cloudLoadingUser='';cloudHandledUser='';cloudDirty=false;clearTimeout(cloudTimer);setCloudStatus('Sauvegarde locale active');if(tab==='home')render();return}if(!cloudClient||cloudLoadingUser===user.id||cloudHandledUser===user.id)return;cloudLoadingUser=user.id;cloudUser=user;cloudReady=false;cloudConflict=null;setCloudStatus('Recherche de ta sauvegarde…');if(tab==='home')render();try{const result=await cloudClient.from('game_saves').select('save_data,updated_at,schema_version').eq('user_id',user.id).maybeSingle();if(!cloudUser||cloudUser.id!==user.id)return;if(result.error)throw result.error;const raw=localStorage.getItem(K),local=raw?stateFrom(JSON.parse(raw)):null,changedDuringSession=!localSaveAtLaunch&&launchSnapshot&&stableSnapshot(S)!==launchSnapshot,hasLocal=localSaveAtLaunch||!!changedDuringSession,row=result.data;if(!row){cloudReady=true;const source=hasLocal&&local?local:S;if(await cloudWriteNow(source))setCloudStatus('Sauvegarde de cet appareil copiée dans le cloud')}else{const remote=stateFrom(row.save_data);if(!hasLocal){applyCloudSave(user.id,remote,row.updated_at)}else{const localKey=stableSnapshot(local),remoteKey=stableSnapshot(remote),meta=readCloudMeta();if(localKey===remoteKey){writeCloudMeta(user.id,remote,row.updated_at);cloudReady=true;setCloudStatus('Sauvegarde synchronisée')}else if(meta.userId===user.id&&meta.snapshot===remoteKey){cloudReady=true;if(await cloudWriteNow(local))setCloudStatus('Progression locale envoyée au cloud')}else if(meta.userId===user.id&&meta.snapshot===localKey){applyCloudSave(user.id,remote,row.updated_at)}else{cloudConflict={row:row,local:local};cloudReady=false;setCloudStatus('Deux sauvegardes différentes : choisis laquelle garder');if(tab==='home')render()}}}}catch(e){cloudReady=false;setCloudStatus('Synchronisation impossible · ta sauvegarde locale reste intacte')}finally{cloudLoadingUser='';cloudHandledUser=user.id;if(tab==='home')render()}}
 function startCloud(){if(!cloudClient){setCloudStatus('Connexion cloud indisponible · sauvegarde locale active');return}cloudClient.auth.onAuthStateChange((event,session)=>setTimeout(()=>cloudSession(session&&session.user||null),0));cloudClient.auth.getSession().then(result=>{if(result.error)setCloudStatus('Connexion cloud indisponible · sauvegarde locale active');else cloudSession(result.data.session&&result.data.session.user||null)}).catch(()=>setCloudStatus('Connexion cloud indisponible · sauvegarde locale active'))}
 function cloudFormValues(){return{email:($('#cloud-email')?.value||'').trim(),password:$('#cloud-password')?.value||''}}
@@ -155,13 +156,19 @@ s.ev={...d.ev,...(x.ev&&typeof x.ev==='object'?x.ev:{})};s.ev.cl=Array.isArray(s
 s.g={...d.g,...(x.g&&typeof x.g==='object'?x.g:{})};s.col=Array.isArray(x.col)?x.col:[];s.qm=Array.isArray(x.qm)?x.qm:[];s.od=Array.isArray(x.od)?x.od:[];
 s.pc=x.pc&&typeof x.pc==='object'?x.pc:{};s.pg=Array.isArray(x.pg)?x.pg:[];s.opt={...d.opt,...(x.opt&&typeof x.opt==='object'?x.opt:{})};s.opt.theme=s.opt.theme==='light'?'light':'dark';s.opt.motion=s.opt.motion!==false;s.opt.sound=!!s.opt.sound;
 s.reserve=x.reserve&&typeof x.reserve==='object'?x.reserve:null;s.albumClaim=!!x.albumClaim;s.familyClaim=!!x.familyClaim;s.v=2;
+s.atelier=Math.max(0,Math.min(2,Math.floor(Number(x.atelier)||0)));
+s.visitClaim=typeof x.visitClaim==='string'?x.visitClaim:'';
+s.letters=Array.isArray(x.letters)?[...new Set(x.letters.filter(i=>Number.isInteger(i)&&i>=0&&i<CATS.length))]:[];
 for(const f of ['garden','kitchen','workshop','laundry']){
  if(s.lv>=GL[f]&&!s.b.some(x=>x?.t==='g'&&x.f===f)&&!(s.reserve?.t==='g'&&s.reserve.f===f)&&!s.pg.includes(f))s.pg.push(f)
 }
 return s}
-function ensureOrders(){if(!Array.isArray(S.od))S.od=[];while(S.od.length<3)S.od.push(newOrder())}
-function load(){let raw=null;try{const text=localStorage.getItem(K);raw=text?JSON.parse(text):null}catch(e){}S=stateFrom(raw);daily();weeklySync();ensureOrders();placePendingGenerators();if(S.lv>=GL.kitten&&!S.b.some(x=>x&&x.t==='g'&&x.f==='kitten')&&!(S.reserve&&S.reserve.t==='g'&&S.reserve.f==='kitten'))addGen('kitten')}
-function freshStart(){S=def();daily();weeklySync();ensureOrders()}
+function ensureOrders(){
+ S.od=(Array.isArray(S.od)?S.od:[]).filter(o=>o&&CATS[o.c]&&o.r&&Array.isArray(o.n)&&o.n.length&&o.n.length<=2&&o.n.every(item=>Array.isArray(item)&&FAM[item[0]]?.L[item[1]]&&Number.isInteger(item[2])&&item[2]>0)).slice(0,3);
+ while(S.od.length<3)S.od.push(newOrder())
+}
+function load(){let raw=null;try{const text=localStorage.getItem(K);raw=text?JSON.parse(text):null}catch(e){}S=stateFrom(raw);daily();weeklySync();if(raw)ensureOrders();else starterOrders();placePendingGenerators();if(S.lv>=GL.kitten&&!S.b.some(x=>x&&x.t==='g'&&x.f==='kitten')&&!(S.reserve&&S.reserve.t==='g'&&S.reserve.f==='kitten'))addGen('kitten')}
+function freshStart(){S=def();daily();weeklySync();starterOrders();orderIndex=0}
 function daily(){const t=new Date().toISOString().slice(0,10);if(S.d.day!==t)S.d={day:t,mg:0,od:0,up:0,gf:0,cl:[]}}
 function weekKey(){const d=new Date();d.setUTCHours(0,0,0,0);d.setUTCDate(d.getUTCDate()+4-(d.getUTCDay()||7));const y=d.getUTCFullYear(),start=Date.UTC(y,0,1),w=Math.ceil((((d-start)/D1)+1)/7);return y+'-W'+String(w).padStart(2,'0')}
 function weeklySync(){const k=weekKey();if(S.w.key!==k)S.w={key:k,mg:0,od:0,up:0,cl:[]}}
@@ -194,15 +201,54 @@ function newOrder(){const ad=adopted(),c=ad.length?ad[rnd(ad.length)]:0,fs=Objec
 const k=S.lv>2&&fs.length>1&&Math.random()<.5?2:1,preferred=fs.includes(CATS[c].fav)?CATS[c].fav:fs[0];
 for(let j=0;j<k;j++){const choices=j?fs.filter(x=>x!==n[0][0]):fs,f=j?choices[rnd(choices.length)]:preferred,l=1+rnd(Math.min(mx,FAM[f].L.length-1)),q=l<3?1+rnd(2):1;n.push([f,l,q]);v+=q*(l+1)}
 return{c,n,r:{co:v*8,xp:v*3,af:2+Math.ceil(v/2),en:rnd(3)?0:3}}}
+function starterOrders(){
+ S.od=[['food',2,1],['toys',1,2],['food',1,2]].map(n=>({c:0,n:[n],r:{co:28,xp:10,af:4,en:2}}));
+}
 const can=o=>o.n.every(([f,l,q])=>cnt(f,l)>=q);
 const rw=r=>coin()+r.co+' ✨'+r.xp+(r.en?' ⚡'+r.en:'')+' 💖'+r.af;
 const KIT_UNLOCK=[6,7,8,9,10];
 function unlockCat(i){if(i>=0&&i<CATS.length&&!S.ad[i]){S.ad[i]=true;toast(CATS[i].n+' rejoint la Grande Ronronnerie !');return true}return false}
 function unlockKitten(level){const i=KIT_UNLOCK[level-1];if(i!=null)unlockCat(i)}
+// Le plateau et l'atelier appliquent les mêmes règles de progression.
+function mergePair(from,to,manual=true){
+ const a=S.b[from],b=S.b[to];
+ if(from===to||a?.t!=='i'||b?.t!=='i'||a.f!==b.f||a.l!==b.l||b.l>=FAM[b.f].L.length-1)return false;
+ const level=b.l+1;S.b[to]={t:'i',f:b.f,l:level};S.b[from]=null;fx=to;
+ progress('mg');S.mx=Math.max(S.mx,level+1);
+ if(b.f==='kitten')unlockKitten(level);
+ xp(2+b.l);if(manual)combo(b.l);else if(b.l>=2)evTok(1);
+ placePendingGenerators();return true
+}
+function pairForAuto(use=new Set()){
+ const bins=new Map(),needs=new Map();
+ for(const o of S.od)for(const [f,l,q] of o.n){const k=f+':'+l;needs.set(k,(needs.get(k)||0)+q)}
+ if(S.lv>=TL.event){evSync();const o=S.ev.o;if(!o.done){const k=o.f+':'+o.l;needs.set(k,(needs.get(k)||0)+o.q)}}
+ for(let i=0;i<S.b.length;i++){const x=S.b[i];if(use.has(i)||x?.t!=='i'||x.l>=FAM[x.f].L.length-1)continue;const k=x.f+':'+x.l;if(!bins.has(k))bins.set(k,[]);bins.get(k).push(i)}
+ for(const [k,ids] of bins)if(ids.length-(needs.get(k)||0)>=2)return ids.slice(-2);
+ return null
+}
+const AUTO=[{lv:2,co:120,n:1},{lv:5,co:350,n:3}];
+function hostOfDay(){if(S.d.guest===undefined||!S.ad[S.d.guest]){const a=adopted();S.d.guest=a[Math.floor(Date.parse(tod())/86400000)%a.length]??0}return S.d.guest}
+function visitDone(){return Number(S.d.mg>=4)+Number(S.d.od>=1)}
+const VISITS=['Le fauteuil du salon est au soleil. Promis, je te garde un coin.','J’ai laissé un coussin près de la fenêtre. La place est à toi.','J’ai caché un jouet sous le tapis. Ne le dis à personne.','Si tu cherches une bonne place, viens t’asseoir près de moi.','J’ai inspecté toute la maison. Verdict : parfaite pour une sieste.','J’ai entendu les oiseaux ce matin. Un jour, je leur dirai bonjour.','J’ai appris à ronronner très fort. Tu veux entendre ?','Le panier est trop petit pour deux. On essaie quand même ?','J’ai trouvé un coin tranquille derrière les rideaux.','J’ai laissé la porte ouverte pour toi. Enfin, presque.','J’ai sauté dans le carton. Je crois qu’il m’a adopté.'];
 function sound(kind){if(!S.opt.sound)return;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=new C(),o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=kind==='merge'?660:kind==='reward'?880:520;g.gain.setValueAtTime(.055,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.12);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.12);o.onended=()=>c.close()}catch(e){}}
 
 // ===== ACTIONS =====
 const A={
+ order(i){const k=Number(i);if(!S.od[k])return;orderIndex=k;sel=null;render()},
+ recipe(i){const [f,l]=String(i).split(':');if(!FAM[f]?.L[Number(l)])return;recipeData={f,l:Number(l)};openSheet('recipe')},
+ jumpGen(f){const i=S.b.findIndex(x=>x?.t==='g'&&x.f===f);if(i<0)return toast('Ce générateur est absent du plateau');closeSheet();tab='merge';sel=i;render();$('#board')?.scrollIntoView({block:'nearest'});document.querySelector('[data-a="c"][data-i="'+i+'"]')?.focus({preventScroll:true})},
+ workshop(){openSheet('workshop')},
+ buyAuto(){const next=AUTO[S.atelier];if(!next||S.lv<next.lv||S.co<next.co)return;S.co-=next.co;S.atelier++;save();render();openSheet('workshop');toast('Atelier amélioré !')},
+ auto(){
+  if(!S.atelier)return A.workshop();
+  let n=0;const used=new Set();
+  for(let k=0;k<AUTO[S.atelier-1].n;k++){const a=pairForAuto(used);if(!a)break;if(mergePair(a[0],a[1],false)){used.add(a[1]);n++}}
+  if(!n)return toast('Pas de paire libre : les objets demandés restent de côté.');
+  sel=null;toast(n+' fusion'+(n>1?'s':'')+' dans l’atelier');sound('merge');render()
+ },
+ visit(){if(visitDone()!==2||S.visitClaim===tod())return;const i=hostOfDay();S.visitClaim=tod();if(!S.letters.includes(i))S.letters.push(i);gain({co:35,en:8});sound('reward');toast('Un mot de '+CATS[i].n+' · +35 🪙 · +8 ⚡');render()},
+ closeSheet(){closeSheet()},
  c(i){i=+i;const t=S.b[i];if(sel==null&&!t&&S.reserve){S.b[i]=S.reserve;S.reserve=null;toast('Réserve récupérée !');render();return}
 if(sel!=null&&sel!==i&&S.b[sel]&&S.b[sel]!=='L'&&t!=='L'){const s=S.b[sel];
  if(t?.locked&&!s.locked){sel=i}
@@ -210,7 +256,7 @@ if(sel!=null&&sel!==i&&S.b[sel]&&S.b[sel]!=='L'&&t!=='L'){const s=S.b[sel];
  else if(!t){S.b[i]=s;S.b[sel]=null;sel=null}
  else if(s.t==='i'&&t.t==='i'&&s.f===t.f&&s.l===t.l){
   if(t.l>=FAM[t.f].L.length-1){toast('Niveau maximum atteint');sel=null}
-   else{const level=t.l+1;S.b[i]={t:'i',f:t.f,l:level};S.b[sel]=null;fx=i;sel=null;progress('mg');S.mx=Math.max(S.mx,level+1);if(t.f==='kitten')unlockKitten(level);xp(2+t.l);combo(t.l);placePendingGenerators();sound('merge')}}
+   else{mergePair(sel,i);sel=null;sound('merge')}}
  else{S.b[i]=s;S.b[sel]=t;sel=null}
 }else if(t&&t!=='L'&&t.t==='g'){sel=i;prod(i)}
 else sel=(t===null||sel===i)?null:i;
@@ -225,7 +271,7 @@ upg(){const g=S.b[sel],cost=CFG.gen*g.lv;if(g.lv>=5)return toast('Niveau maximum
  fill(){if(S.di<CFG.fill)return toast('Pas assez de diamants');S.di-=CFG.fill;S.en=energyMax();S.et=now();render()},
 dlv(k){const o=S.od[k];if(!can(o))return toast('Commande incomplète');
  o.n.forEach(([f,l,q])=>{for(let j=0;j<q;j++){const x=S.b.findIndex(z=>z&&z.t==='i'&&z.f===f&&z.l===l);S.b[x]=null}});placePendingGenerators();
- gain(o.r);aff(o.c,o.r.af);progress('od');evTok(1);S.od[k]=newOrder();toast('Commande livrée !');render()},
+ gain(o.r);aff(o.c,o.r.af);progress('od');evTok(1);S.od[k]=newOrder();orderIndex=S.od.findIndex(can);if(orderIndex<0)orderIndex=k;toast(CATS[o.c].n+' a reçu sa commande !');sound('reward');render()},
 gift(c){c=+c;const f=CATS[c].fav;let b=-1;S.b.forEach((x,i)=>{if(x&&x.t==='i'&&x.f===f&&(b<0||x.l<S.b[b].l))b=i});
 if(b<0)return toast('Aucun objet « '+FAM[f].n+' » sur le plateau');
   const l=S.b[b].l;S.b[b]=null;placePendingGenerators();progress('gf');aff(c,5+l*3);gain({xp:3});toast(CATS[c].n+' adore ton cadeau !');sound('reward');render()},
@@ -263,8 +309,27 @@ const scene=i=>{const l=S.rm[i];return l&&ART['room:'+i]?'<img class="rim l'+l+'
 const rc=i=>Math.round(CFG.room[S.rm[i]]*(1+i*.5));
 function roomBenefit(i,l){if(!l)return 'Aucun bonus actif';if(i===0)return '+'+(l*8)+' % de ronrons · '+(8+l*2)+' h de réserve hors ligne';if(i===1)return 'Énergie maximale : '+(EMAX+l*5);if(i===2)return '+'+(1+l)+' affinité par caresse · repos de '+(20-4*l)+' s';if(i===3)return '+'+(l*15)+' '+coin()+' sur le cadeau quotidien';if(i===4)return '+'+Math.ceil(l/2)+' jeton(s) par action d’événement';return 'Combo prolongé à '+(6+l*2)+' s · +'+l+' '+coin()+' par niveau de combo'}
 function roomNext(i,l){return l>=3?'Bonus au maximum':roomBenefit(i,l+1)}
-function head(){const p=Math.round(S.xp/need()*100);return `<header><div class="hl"><b>Niv. ${S.lv}</b><div class="xb"><i style="width:${p}%"></i></div></div><div class="rs"><span>${coin()} ${S.co}</span><span>${art('r:gem','💎')} ${S.di}</span><span>${art('r:bolt','⚡')} <b id="en">${S.en}/${energyMax()}</b> <small id="et"></small></span></div></header>`}
-function cell(i){const c=S.b[i],s=(sel===i?' s':'')+(fx===i?' pop':''),a=`data-a="c" data-i="${i}"`;
+function sheet(){let el=$('#workbench-dialog');if(!el){el=document.createElement('dialog');el.id='workbench-dialog';el.className='recipe';el.setAttribute('aria-labelledby','sheet-title');document.body.appendChild(el)}return el}
+function closeSheet(){const el=$('#workbench-dialog');if(el?.open)el.close()}
+function openSheet(type){
+ const el=sheet();let title,over,content;
+ if(type==='recipe'){
+  const {f,l}=recipeData,items=FAM[f].L,gen=GEN[f],onBoard=S.b.some(x=>x?.t==='g'&&x.f===f);
+  over='Carnet de recettes · '+FAM[f].n;title=items[l][0];
+  content='<p>Commence avec <b>'+gen[0]+'</b>. Deux objets identiques donnent le palier suivant.</p><ol><li>'+art('g:'+f,gen[1])+'<b>'+gen[0]+'</b><span class="duo">Source</span></li>'+items.slice(0,l+1).map(([name,icon],k)=>'<li>'+art(f+':'+k,icon)+'<span><b>'+name+'</b> · niv. '+(k+1)+(k===l?' · demandé':'')+'</span></li>').join('')+'</ol><div class="row">'+(onBoard?'<button class="b" data-a="jumpGen" data-i="'+f+'">Repérer le générateur</button>':'<p class="smallnote">Générateur dans la réserve ou pas encore placé (niv. '+GL[f]+').</p>')+'</div>';
+ }else{
+  const next=AUTO[S.atelier];over='Améliorations de fusion';title='Atelier des pattes';
+  content='<p>Fusionne les paires libres sans dépenser d’énergie. Les objets nécessaires aux commandes sont mis de côté. L’atelier n’en produit pas de nouveaux.</p><ol>'+AUTO.map((x,k)=>'<li><b>'+(S.atelier>k?'✓ ':'')+(k===0?'Coup de patte':'Grande tournée')+'</b><span>'+x.n+' fusion'+(x.n>1?'s':'')+' par appui · niv. '+x.lv+'</span></li>').join('')+'</ol><div class="row">'+(next?'<button class="b" data-a="buyAuto" '+(S.lv<next.lv||S.co<next.co?'disabled':'')+'>'+(S.lv<next.lv?'Disponible au niveau '+next.lv:'Améliorer · '+next.co+' '+coin())+'</button>':'<small>Atelier entièrement amélioré.</small>')+'</div>';
+ }
+ el.innerHTML='<div class="recipeInner"><div class="recipeTop"><div><div class="eyebrow">'+over+'</div><h2 id="sheet-title">'+title+'</h2></div><button class="b alt close" data-a="closeSheet" aria-label="Fermer">×</button></div>'+content+'</div>';
+ if(!el.open)el.showModal();
+}
+function poster(){const i=hostOfDay();return '<section class="poster"><div class="catArt">'+cat(CATS[i],i)+'</div><div class="intro"><span class="eyebrow">PitichaMerge</span><h1>La Grande Ronronnerie</h1><p>Un petit refuge à retaper. Des chats à gâter.</p><button class="b" data-a="tab" data-i="merge">Reprendre le plateau</button></div></section>'+(PREVIEW?'<p class="previewNotice">Aperçu · Partie de test indépendante du jeu en ligne.</p>':'')}
+function visitCard(){const i=hostOfDay(),done=S.visitClaim===tod();return '<div class="card stories"><div class="rm">'+cat(CATS[i],i)+'<div><div class="eyebrow">Le petit rendez-vous du jour</div><b class="storyname">'+CATS[i].n+' t’attend</b></div></div><div class="progresses"><span>'+(S.d.mg>=4?'✓ ':'')+Math.min(S.d.mg,4)+'/4 fusions</span><span>'+(S.d.od>=1?'✓ ':'')+Math.min(S.d.od,1)+'/1 commande</span></div>'+(done?'<p class="ln">« '+VISITS[i]+' »</p>':'<button class="b" data-a="visit" '+(visitDone()!==2?'disabled':'')+'>Ouvrir son petit mot · +35 '+coin()+' · +8 ⚡</button>')+(S.letters.length?'<details><summary>Boîte aux lettres · '+S.letters.length+'/'+CATS.length+'</summary>'+S.letters.map(k=>'<p class="ln"><b>'+CATS[k].n+'</b> · « '+VISITS[k]+' »</p>').join('')+'</details>':'')+'</div>'}
+function focusOrder(){const k=orderIndex,o=S.od[k],c=CATS[o.c];return '<section class="focusOrder '+(can(o)?'ready':'')+'" id="orders" aria-label="Commandes"><div class="face">'+cat(c,o.c)+c.n+'</div><div class="orderMid"><b>'+(can(o)?'Commande prête':'Commande de '+c.n)+'</b><div class="requests">'+o.n.map(([f,l,q])=>'<button class="req '+(cnt(f,l)>=q?'done':'')+'" data-a="recipe" data-i="'+f+':'+l+'" aria-label="Recette : '+FAM[f].L[l][0]+'">'+art(f+':'+l,FAM[f].L[l][1])+'<span>'+Math.min(cnt(f,l),q)+'/'+q+' ?</span></button>').join('')+'</div></div><div class="orderBtns"><div class="orderPick">'+S.od.map((a,j)=>'<button data-a="order" data-i="'+j+'" aria-pressed="'+(j===k)+'" aria-label="Commande '+(j+1)+(can(a)?', prête':'')+'">'+(can(a)&&j!==k?'✓':j+1)+'</button>').join('')+'</div><button class="b" '+(can(o)?'':'disabled')+' data-a="dlv" data-i="'+k+'">Livrer</button><small>'+coin()+' '+o.r.co+' · '+o.r.xp+' XP</small></div></section>'}
+
+function head(){const p=Math.round(S.xp/need()*100);return `<header><div class="brand">PitichaMerge<small>La Ronronnerie</small></div><div class="hl"><b>Niv. ${S.lv}</b><div class="xb"><i style="width:${p}%"></i></div></div><div class="rs"><span>${coin()} ${S.co}</span><span>${art('r:gem','💎')} ${S.di}</span><span>${art('r:bolt','⚡')} <b id="en">${S.en}/${energyMax()}</b> <small id="et"></small></span></div></header>`}
+function cell(i){const c=S.b[i],s=(sel===i?' s':'')+(fx===i?' pop':'')+(c?.t==='i'&&S.od[orderIndex]?.n.some(([f,l])=>f===c.f&&l===c.l)?' target':'')+(sel!==i&&c?.t==='i'&&S.b[sel]?.t==='i'&&c.f===S.b[sel].f&&c.l===S.b[sel].l&&c.l<FAM[c.f].L.length-1?' match':''),a=`data-a="c" data-i="${i}" aria-label="${i+1} : ${c==='L'?'case verrouillée':!c?'case vide':c.t==='g'?GEN[c.f][0]:FAM[c.f].L[c.l][0]}" aria-pressed="${sel===i}"`;
 if(c==='L')return `<button class="c lk${s}" ${a}>🔒</button>`;
 if(!c)return `<button class="c${s}" ${a}></button>`;
 if(c.t==='g'){gfix(c);const st=c.ch>0?`<b class="bd2">${c.ch}/${gmax(c)}</b>`:`<b class="bd2" data-cd="${c.cd}">${fmt(c.cd-now())}</b>`;return `<button class="c g${s}" ${a}>${art('g:'+c.f,GEN[c.f][1])}${st}<span class="pin">${c.locked?'🔒':'🔓'}</span><i class="lv">${c.lv}</i></button>`}
@@ -280,17 +345,17 @@ return `<section class="generator" aria-label="Générateur"><button class="dism
 const family=FAM[c.f],next=c.l<family.L.length-1,match=cnt(c.f,c.l)>1;return `<b>${family.L[c.l][0]}</b> · ${family.n} (niv. ${c.l+1}/${family.L.length})${next?`<div class="preview"><span>${art(c.f+':'+c.l,family.L[c.l][1])}</span><span class="arrow">→</span><span>${art(c.f+':'+(c.l+1),family.L[c.l+1][1])}</span><small>${match?'Fusion possible':'Il en faut un deuxième identique'} · ${family.L[c.l+1][0]}</small></div>`:'<div class="roomBonus">Palier maximum atteint.</div>'}<div class="row"><button class="b alt" data-a="sell">Vendre +${(c.l+1)*CFG.sell} ${coin()}</button><button class="b alt" data-a="store">${S.reserve?'Échanger avec la réserve':'Mettre en réserve'}</button></div>${c.f==='kitten'&&c.l<5?`<small>Palier suivant : ${CATS[c.l+6].n} rejoint la collection.</small>`:''}`}
 const V={
 home(){const n=adopted().length,tot=S.rm.reduce((a,b)=>a+b,0);
-return homeTop()+`<div class="card"><h2>🏡 La Grande Ronronnerie</h2><p style="margin:0 0 6px">La maison est rénovée à ${Math.round(tot/18*100)} %, avec ${n} chat${n>1?'s':''} sur ${CATS.length}.</p><div class="bar"><i style="width:${tot/18*100}%"></i></div></div>
+return poster()+visitCard()+'<div class="avenue">'+homeTop()+'</div>'+`<div class="card"><h2>🏡 La Grande Ronronnerie</h2><p style="margin:0 0 6px">La maison est rénovée à ${Math.round(tot/18*100)} %, avec ${n} chat${n>1?'s':''} sur ${CATS.length}.</p><div class="bar"><i style="width:${tot/18*100}%"></i></div></div>
 <div class="card"><h2>Les pièces</h2>${ROOMS.map((r,i)=>`<div class="rm"><div class="sc">${scene(i)}</div><div style="flex:1"><h3>${r.n}</h3><small>${S.rm[i]>0?'Avec '+CATS[i].n:'Niveau '+(i+1)+' requis'}</small><div class="roomBonus">${roomBenefit(i,S.rm[i])}</div></div></div>`).join('')}</div>
 <div class="card"><h2>Bonheur des chats</h2>${n?adopted().map(i=>{const a=S.af[i],t=tier(a),lo=TH[t],hi=TH[t+1],cool=(S.pc[i]||0)-now();return `<div class="rm" style="margin:8px 0">${cat(CATS[i],i)}<div style="flex:1"><h3>${CATS[i].n}</h3><div class="bar"><i style="width:${hi?(a-lo)/(hi-lo)*100:100}%"></i></div><small>Affinité palier ${t}/3 · ${a}${hi?' / '+hi:''} · +3 ${coin()}/h par palier · ${t<3?'prochain palier : +50 '+coin()+' +2 💎':'paliers au maximum'}</small></div><button class="b alt" data-a="pet" data-i="${i}" data-petcd="${S.pc[i]||0}" ${cool>0?'disabled':''}>${cool>0?fmt(cool):'Caresser'}</button></div>`}).join(''):''}</div>
 <div class="card"><h2>Options</h2><div class="row"><button class="b alt" data-a="theme">Thème : ${S.opt.theme==='dark'?'brun sombre':'clair'}</button><button class="b alt" data-a="motion">Animations : ${S.opt.motion?'activées':'réduites'}</button><button class="b alt" data-a="sound">Sons : ${S.opt.sound?'activés':'coupés'}</button></div><small>Les sons sont générés par le navigateur et commencent après une action.</small></div>
 <div class="card"><h2>Sauvegarde</h2><small>Sauvegarde automatique dans ce navigateur. Exporte pour garder une copie ou la transférer.</small><textarea id="sv">${svt.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</textarea>
 <div class="row"><button class="b" data-a="exp">Exporter</button><button class="b alt" data-a="imp">Importer</button><button class="b alt" data-a="rst">${armed?'Confirmer la nouvelle partie ?':'Nouvelle partie'}</button></div></div>`},
- merge(){const reserve=S.reserve,empty=S.b.indexOf(null),reserveArt=reserve?(reserve.t==='g'?art('g:'+reserve.f,GEN[reserve.f][1]):art(reserve.f+':'+reserve.l,FAM[reserve.f].L[reserve.l][1])):'—';return `<details class="card" id="orders" ${ordersOpen?'open':''}><summary>Commandes · ${S.od.filter(can).length} à livrer</summary>${S.od.map((o,k)=>`<div class="o"><div class="oc">${cat(CATS[o.c],o.c)}${CATS[o.c].n}</div><div class="on">${o.n.map(([f,l,q])=>`<span class="ni">${art(f+':'+l,FAM[f].L[l][1])}<small>${cnt(f,l)}/${q}</small></span>`).join('')}</div><div class="or">${rw(o.r)}<button class="b ${can(o)?'':'off'}" data-a="dlv" data-i="${k}">Livrer</button></div></div>`).join('')}</details>
- <div class="bd">${S.b.map((_,i)=>cell(i)).join('')}</div>
- <div class="card">${info()}</div>
- <div class="card"><h2>Réserve · 1 emplacement</h2><div class="reserveBox"><span>${reserveArt}</span><div style="flex:1"><b>${reserve?(reserve.t==='g'?GEN[reserve.f][0]:FAM[reserve.f].L[reserve.l][0]):'Vide'}</b><small style="display:block">${reserve?'Touchez une case vide pour récupérer.':'Sélectionne un élément puis « Mettre en réserve ».'}</small></div>${reserve?`<button class="b alt ${empty<0?'off':''}" data-a="take">Récupérer</button>`:''}</div></div>
- <div class="row" style="margin:0 0 12px"><button class="b alt" data-a="fill">Recharger l’énergie (${CFG.fill} 💎)</button><small>Régénération : 1 ⚡ toutes les 33 s · maximum ${energyMax()}.</small></div>`},
+ merge(){const reserve=S.reserve,empty=S.b.indexOf(null),reserveArt=reserve?(reserve.t==='g'?art('g:'+reserve.f,GEN[reserve.f][1]):art(reserve.f+':'+reserve.l,FAM[reserve.f].L[reserve.l][1])):'—';return `${focusOrder()}<div class="bench"><span>Plateau de fusion · ${S.b.filter(x=>x===null).length} libres</span><div><button class="b alt" data-a="workshop">Atelier</button> ${S.atelier?'<button class="b" data-a="auto">Auto-merge</button>':''}</div></div>
+ <div id="board" class="bd" aria-label="Plateau de fusion">${S.b.map((_,i)=>cell(i)).join('')}</div>
+ <div class="card actionCard">${info()}</div>
+ <div class="subtools"> <div class="card"><h2>Réserve · 1 emplacement</h2><div class="reserveBox"><span>${reserveArt}</span><div style="flex:1"><b>${reserve?(reserve.t==='g'?GEN[reserve.f][0]:FAM[reserve.f].L[reserve.l][0]):'Vide'}</b><small style="display:block">${reserve?'Touchez une case vide pour récupérer.':'Sélectionne un élément puis « Mettre en réserve ».'}</small></div>${reserve?`<button class="b alt ${empty<0?'off':''}" data-a="take">Récupérer</button>`:''}</div></div>
+ <div class="row" style="margin:0 0 12px"><button class="b alt" data-a="fill">Recharger l’énergie (${CFG.fill} 💎)</button><small>Régénération : 1 ⚡ toutes les 33 s · maximum ${energyMax()}.</small></div></div>`},
  house(){return ROOMS.map((r,i)=>{const l=S.rm[i],lock=l===0&&S.lv<i+1,cost=l<3?rc(i):0;return `<div class="card"><div class="rm"><div class="sc">${scene(i)}</div><div style="flex:1"><h3>${r.n}</h3><small>Niveau ${l}/3${i<6&&S.ad[i]?' · '+CATS[i].n+' y vit':''}</small><div class="roomBonus"><b>Bonus actif :</b> ${roomBenefit(i,l)}<br><b>Prochain palier :</b> ${l===0?'Débloqué au niveau '+(i+1)+' · '+roomBenefit(i,1):roomNext(i,l)}</div>
  ${l>=3?'<div style="margin-top:6px">✨ Pièce entièrement rénovée</div>':`<div style="margin-top:6px"><button class="b ${lock||S.co<cost?'off':''}" data-a="room" data-i="${i}">${l?'Améliorer':'Débloquer et rénover'} (${cost} ${coin()})</button>${lock?'<small> Niveau '+(i+1)+' requis</small>':''}</div>`}</div></div></div>`}).join('')},
  col(){const count=adopted().length,complete=count===CATS.length,kitCount=KIT_UNLOCK.filter(i=>S.ad[i]).length,kitComplete=kitCount===KIT_UNLOCK.length;return `<div class="card"><h2>📖 Album des chats · ${count}/${CATS.length}</h2><small>Chaque palier d’affection rapporte +50 ${coin()} et +2 💎, puis +3 ${coin()}/h tant que le chat est heureux.</small></div><div class="card"><h3>Famille des Chatons · ${kitCount}/5</h3><small>Réunis Mochi, Plume, Nox, Biscotte et Moka pour recevoir une récompense de famille.</small><div class="row"><button class="b ${kitComplete&&!S.familyClaim?'':'off'}" data-a="family">${S.familyClaim?'Récompense de famille reçue ✓':kitComplete?'Réunir la famille · +300 '+coin()+' +6 💎':'Découvre les cinq chats par fusion'}</button></div></div><div class="card"><h3>Collection complète · ${count}/${CATS.length}</h3><small>Termine aussi l’album des chats déjà présents pour obtenir la récompense finale.</small><div class="row"><button class="b ${complete&&!S.albumClaim?'':'off'}" data-a="album">${S.albumClaim?'Récompense finale reçue ✓':complete?'Terminer l’album · +500 '+coin()+' +10 💎':'Découvre tous les chats'}</button></div></div>`+CATS.map((c,i)=>{
@@ -335,10 +400,8 @@ return `<div class="card"><h2>${e.e} ${e.n}</h2><small>Fin dans ${fmtL(end-now()
 <div class="card"><h2>Paliers de récompenses</h2>${MS.map(([n,r],k)=>{const ok=E.tok>=n,dn=E.cl.includes(k);return `<div class="o"><div style="flex:1"><h3>${n} jetons</h3><small>${rw2(r)}${r.col!=null?' '+e.c[r.col][0]:''}</small></div>${dn?'<span>✅</span>':`<button class="b ${ok?'':'off'}" data-a="evc" data-i="${k}">Réclamer</button>`}</div>`}).join('')}</div>
 <div class="card"><h2>Objets de collection</h2><div class="row">${e.c.map((c,i)=>`<div class="ni ec" style="${S.col.includes(e.id+':'+i)?'':'filter:grayscale(1) opacity(.45)'}">${art(c[2],c[1])}<small>${c[0]}</small></div>`).join('')}</div></div>`}
 const NAV=[['home','🏡','Accueil'],['merge','🧩','Merge'],['house','🔨','Maison'],['quest','🎯','Quêtes'],['col','📖','Collection'],['event','🎪','Événements']];
-let ordersOpen=false;
-document.addEventListener('toggle',e=>{if(e.target.id==='orders'&&e.target.isConnected)ordersOpen=e.target.open},true);
-function render(){daily();weeklySync();tick();if(S.lv<TL[tab])tab='home';document.documentElement.dataset.theme=S.opt.theme;document.body.classList.toggle('no-motion',!S.opt.motion);$('#app').innerHTML=head()+'<main>'+V[tab]()+(tab==='home'?cloudPanel():'')+'</main>';
-if(tab!=='merge'){
+function render(){daily();weeklySync();tick();if(S.lv<TL[tab])tab='home';document.documentElement.dataset.theme=S.opt.theme;document.body.classList.toggle('no-motion',!S.opt.motion);$('#app').innerHTML=head()+'<main>'+V[tab]()+(tab==='home'&&!PREVIEW?cloudPanel():'')+'</main>';
+if(tab!=='merge'&&tab!=='home'){
  const sections=[...document.querySelectorAll('main>.card')].map(card=>({card,title:card.querySelector('h2,h3')?.textContent})).filter(x=>x.title);
  if(sections.length>2){
   const jump=document.createElement('select');jump.className='sectionJump';jump.setAttribute('aria-label','Aller à une rubrique');
